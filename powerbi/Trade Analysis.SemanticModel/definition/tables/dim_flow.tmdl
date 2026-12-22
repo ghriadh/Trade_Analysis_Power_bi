@@ -1,0 +1,40 @@
+table dim_flow
+	lineageTag: c36806a9-4968-456e-9745-03cde6c415a8
+
+	column flow_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f9f7cd81-d242-4126-b610-8d4f7d46fee4
+		summarizeBy: none
+		sourceColumn: flow_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column flow_code
+		dataType: string
+		lineageTag: 1969c893-0b7e-48e8-89d6-8126c1786237
+		summarizeBy: none
+		sourceColumn: flow_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column flow
+		dataType: string
+		lineageTag: 6ad124cb-374f-454d-ae9e-0ac051d3c029
+		summarizeBy: none
+		sourceColumn: flow
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_flow = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_flow.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"flow_key", Int64.Type}, {"flow_code", type text}, {"flow", type text}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,29 @@
+table Country_Role
+	lineageTag: 64033845-a441-47ab-966d-b48e61497f75
+
+	column role
+		lineageTag: d8e5f396-8e8c-4924-9e1b-654242f627e5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [role]
+		sortByColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		formatString: 0
+		lineageTag: 4b6555f1-ecfd-4508-b3c8-07ebbba7c3e7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country_Role = calculated
+		mode: import
+		source =
+				
+				DATATABLE ( "role", STRING, "order", INTEGER, { { "Focus", 1 }, { "Benchmark", 2 } } )
+
+	annotation PBI_Id = 3eaa9e0825ca4ea788059a97d7f54c91
+

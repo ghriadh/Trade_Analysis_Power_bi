@@ -1,0 +1,50 @@
+table comparison_group
+	lineageTag: a3a5d1c7-73a4-4e7f-900b-8d9496f0f0f8
+
+	column focus_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00c8fac9-1b2d-4d6d-a55a-90af5c2b92fa
+		summarizeBy: none
+		sourceColumn: focus_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d5bbedf9-d275-44a3-a6a7-36ca849553a4
+		summarizeBy: none
+		sourceColumn: member_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_order
+		dataType: int64
+		formatString: 0
+		lineageTag: de27256f-fec6-414a-8ccc-df4764e9a92d
+		summarizeBy: none
+		sourceColumn: member_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 7770cc30-0e73-4070-a171-a492a7ccee48
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition comparison_group = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "comparison_group.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"focus_key", Int64.Type}, {"member_key", Int64.Type}, {"member_order", Int64.Type}, {"source", type text}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

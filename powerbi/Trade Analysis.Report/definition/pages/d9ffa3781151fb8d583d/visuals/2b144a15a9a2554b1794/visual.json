@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "2b144a15a9a2554b1794",
+  "position": {
+    "x": 654.25227455053141,
+    "y": 96.134849907649823,
+    "z": 2000,
+    "height": 160.2493765586035,
+    "width": 300.29925187032421,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "Trade Balance Card",
+    "groupMode": "ScaleMode"
+  }
+}

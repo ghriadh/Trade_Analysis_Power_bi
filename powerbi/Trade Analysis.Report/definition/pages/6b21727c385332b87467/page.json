@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "6b21727c385332b87467",
+  "displayName": "Macro Fundamentals",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "b01b81056b50e1d66aba",
+      "target": "a31041f46b206082442d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a94d3b02601ec9400b1",
+      "target": "9274d33039002e5c394a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8a94d3b02601ec9400b1",
+      "target": "b67b8530c010a4206e68",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b67b8530c010a4206e68",
+      "target": "9274d33039002e5c394a",
+      "type": "NoFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6F9'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+table fact_macro_dynamics
+	lineageTag: 28b4c547-cee5-42d9-80d1-93065f611ded
+
+	column entity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f2ea9ea-b4a5-47ca-85ab-15c0bcd11bcd
+		summarizeBy: none
+		sourceColumn: entity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f2d4e41e-9935-4616-8501-30cf30887c07
+		summarizeBy: none
+		sourceColumn: indicator_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column cagr
+		dataType: double
+		lineageTag: 21483f79-1723-41be-b546-86596d83fee7
+		summarizeBy: sum
+		sourceColumn: cagr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volatility
+		dataType: double
+		lineageTag: 7608fc11-5a6c-49cb-8ccb-7deca12ca390
+		summarizeBy: sum
+		sourceColumn: volatility
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_dynamic
+		dataType: double
+		lineageTag: 0b7dfa30-227f-471e-86e6-d59ca9993987
+		summarizeBy: sum
+		sourceColumn: share_dynamic
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_moderate
+		dataType: double
+		lineageTag: ecdb4ad5-dde9-4f99-83f8-079c80f7045a
+		summarizeBy: sum
+		sourceColumn: share_moderate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_under_pressure
+		dataType: double
+		lineageTag: ff9c62f8-6587-4be3-894e-5c6cfb924694
+		summarizeBy: sum
+		sourceColumn: share_under_pressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column under_pressure_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e45d478-852b-49d9-b66e-06d8675520fd
+		summarizeBy: sum
+		sourceColumn: under_pressure_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column dynamic_phase_duration
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9f4726-ab6a-4aa0-8f75-f7c1101488bd
+		summarizeBy: sum
+		sourceColumn: dynamic_phase_duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column shock_frequency
+		dataType: double
+		lineageTag: 0d27168d-9704-45b5-b1ac-cf59fb33e0c2
+		summarizeBy: sum
+		sourceColumn: shock_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shock_balance
+		dataType: double
+		lineageTag: 60831448-5efb-4f1c-b2bc-3df066022126
+		summarizeBy: sum
+		sourceColumn: shock_balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mean_abs_z
+		dataType: double
+		lineageTag: 9bc63669-9570-4eda-a616-3fcc2b53abe5
+		summarizeBy: sum
+		sourceColumn: mean_abs_z
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_abs_z
+		dataType: double
+		lineageTag: 678514aa-73e9-4cc9-ad8f-f8994bd72d7c
+		summarizeBy: sum
+		sourceColumn: max_abs_z
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_positive_shocks
+		dataType: int64
+		formatString: 0
+		lineageTag: b1a8679f-29e5-444c-a0fb-f6d334497617
+		summarizeBy: sum
+		sourceColumn: n_positive_shocks
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_negative_shocks
+		dataType: int64
+		formatString: 0
+		lineageTag: e6a3a6c8-f005-4d7e-a501-8e7906035831
+		summarizeBy: sum
+		sourceColumn: n_negative_shocks
+
+		annotation SummarizationSetBy = Automatic
+
+	column asymmetry_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d197628-a6b6-48e3-9669-32d375443f99
+		summarizeBy: sum
+		sourceColumn: asymmetry_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column z_cagr
+		dataType: double
+		lineageTag: b53ce4d9-c511-4937-8e24-d9da4abbe679
+		summarizeBy: sum
+		sourceColumn: z_cagr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_volatility
+		dataType: double
+		lineageTag: 992242a0-d90a-470f-a2c9-68a3037ddcbc
+		summarizeBy: sum
+		sourceColumn: z_volatility
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_share_under_pressure
+		dataType: double
+		lineageTag: ffb96fb7-ff29-4ff0-ba6b-09c81616759a
+		summarizeBy: sum
+		sourceColumn: z_share_under_pressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_shock_frequency
+		dataType: double
+		lineageTag: ec5d9492-3565-4e65-adac-95aaae76029d
+		summarizeBy: sum
+		sourceColumn: z_shock_frequency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column growth_score
+		dataType: double
+		lineageTag: d392f463-7b2d-4ee0-befa-09e20cd34472
+		summarizeBy: sum
+		sourceColumn: growth_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_macro_dynamics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_macro_dynamics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"entity_key", Int64.Type}, {"indicator_key", Int64.Type}, {"cagr", type number}, {"volatility", type number}, {"share_dynamic", type number}, {"share_moderate", type number}, {"share_under_pressure", type number}, {"under_pressure_duration", Int64.Type}, {"dynamic_phase_duration", Int64.Type}, {"shock_frequency", type number}, {"shock_balance", type number}, {"mean_abs_z", type number}, {"max_abs_z", type number}, {"n_positive_shocks", Int64.Type}, {"n_negative_shocks", Int64.Type}, {"asymmetry_index", Int64.Type}, {"z_cagr", type number}, {"z_volatility", type number}, {"z_share_under_pressure", type number}, {"z_shock_frequency", type number}, {"growth_score", type number}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

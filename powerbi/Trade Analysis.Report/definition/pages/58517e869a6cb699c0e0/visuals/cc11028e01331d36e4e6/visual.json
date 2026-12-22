@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "cc11028e01331d36e4e6",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 74,
+    "width": 1920,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "BANDEAU",
+    "groupMode": "ScaleMode"
+  }
+}

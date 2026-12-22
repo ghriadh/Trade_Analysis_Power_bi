@@ -1,0 +1,32 @@
+table Focus_Country
+	lineageTag: ae395298-ddbb-4266-89d5-59b0298c06b2
+
+	column entity_key
+		formatString: 0
+		lineageTag: 558f1542-18bb-4932-8e08-2e478347acdc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [entity_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		lineageTag: c7ceb961-4c26-45b7-ad2f-3bf94f78b538
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [country]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Focus_Country = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    FILTER ( dim_country, NOT dim_country[is_aggregate] ),
+				    "entity_key", dim_country[entity_key],
+				    "country", dim_country[country]
+				)
+
+	annotation PBI_Id = a09c3e30a53f4b98953cdbdf1466c74c
+

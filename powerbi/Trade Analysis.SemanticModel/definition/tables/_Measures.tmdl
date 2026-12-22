@@ -1,0 +1,1618 @@
+table _Measures
+	lineageTag: 0909bfbc-122f-4c15-9265-2f02fef5caa7
+
+	measure 'Focus Country Key' = SELECTEDVALUE ( Focus_Country[entity_key], 96 )
+		displayFolder: 00 Selection
+		lineageTag: de4eb920-c63a-4ade-aabe-3b05ebb18299
+
+	measure 'Focus Country Name' = LOOKUPVALUE ( dim_country[country], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 00 Selection
+		lineageTag: 987f4aa2-51db-4e53-9312-8412194fc757
+
+	measure 'Benchmark Country Key' =
+			VAR _focus = [Focus Country Key]
+			VAR _default = LOOKUPVALUE ( dim_country[default_benchmark_key], dim_country[entity_key], _focus )
+			VAR _b = SELECTEDVALUE ( Benchmark_Country[entity_key], _default )
+			RETURN IF ( _b = _focus, _default, _b )
+		formatString: 0
+		displayFolder: 00 Selection
+		lineageTag: 127ff82a-cc3c-414d-8baa-854c348ab95e
+
+	measure 'Benchmark Country Name' = LOOKUPVALUE ( dim_country[country], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 00 Selection
+		lineageTag: 910b8096-66f8-43fc-a3c4-386e3ca08a39
+
+	measure 'Selected Year' = SELECTEDVALUE ( dim_year[year], MAX ( dim_year[year] ) )
+		formatString: 0
+		displayFolder: 00 Selection
+		lineageTag: 0194f7e9-72d7-4a04-adc0-31c342e05c1b
+
+	measure 'Show In Comparison' =
+			VAR _k = SELECTEDVALUE ( dim_country[entity_key] )
+			VAR _focus = [Focus Country Key]
+			VAR _inGroup =
+			    IF ( ISFILTERED ( Comparison_Country ),
+			         _k IN VALUES ( Comparison_Country[entity_key] ),
+			         _k IN CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus ) )
+			RETURN IF ( _k = _focus || _inGroup, 1, 0 )
+		formatString: 0
+		displayFolder: 00 Selection
+		lineageTag: 6434971e-5f84-4e12-9027-28f6f663ba7b
+
+	measure 'Header Title' = [Focus Country Name] & " in World Trade"
+		displayFolder: 00 Selection
+		lineageTag: 0bcc92e0-6c1c-49b6-bf5c-8b9930571f76
+
+	measure 'Combined Score' = MAX ( country_scores[combined_score] )
+		formatString: 0.000
+		displayFolder: 01 Global Score
+		lineageTag: e012400d-20bd-4767-8991-57004c690b52
+
+	measure 'Combined Score Rank' =
+			IF ( NOT ISBLANK ( [Combined Score] ),
+			     RANKX ( FILTER ( ALL ( dim_country ), NOT ISBLANK ( [Combined Score] ) ),
+			             [Combined Score], , DESC, Dense ) )
+		formatString: 0
+		displayFolder: 01 Global Score
+		lineageTag: 9fb0e146-860b-4de9-8153-0165e91e63e2
+
+	measure 'Combined Score (Focus)' = CALCULATE ( [Combined Score], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.000
+		displayFolder: 01 Global Score
+		lineageTag: 96f1a3d6-e8ae-4412-8ce9-109069c3221d
+
+	measure 'Combined Score Rank (Focus)' = CALCULATE ( [Combined Score Rank], REMOVEFILTERS ( dim_country ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0
+		displayFolder: 01 Global Score
+		lineageTag: 9d43b055-7e12-4309-a362-f254d2dc8e36
+
+	measure 'Countries Scored' = COUNTROWS ( FILTER ( ALL ( country_scores ), NOT ISBLANK ( country_scores[combined_score] ) ) )
+		formatString: 0
+		displayFolder: 01 Global Score
+		lineageTag: 2bccccad-7810-46fa-bd72-c7f0ca817443
+
+	measure 'Structural Strength' = MAX ( country_scores[f_norm_rank] )
+		formatString: 0.000
+		displayFolder: 01 Global Score
+		lineageTag: 56d0b7a6-bdb3-4282-9c29-4e7b887352e5
+
+	measure 'Bilateral Resilience' = MAX ( country_scores[g_norm_rank] )
+		formatString: 0.000
+		displayFolder: 01 Global Score
+		lineageTag: db418391-68b2-40e9-90c2-af217f0a2cef
+
+	measure 'Combined Profile (Focus)' = LOOKUPVALUE ( dim_country[combined_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 01 Global Score
+		lineageTag: 7cea3434-1349-49ea-95a8-f9777868ff3b
+
+	measure 'Meta Profile (Focus)' = LOOKUPVALUE ( dim_country[meta_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 01 Global Score
+		lineageTag: 73bd1160-da54-4c29-bac7-c7bf33feb4f3
+
+	measure 'Combined Quadrant (Focus)' = LOOKUPVALUE ( dim_country[strategic_quadrant_combined], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 01 Global Score
+		lineageTag: 07f98c86-01da-4455-9256-bca50b5c2609
+
+	measure 'Static Quadrant (Focus)' = LOOKUPVALUE ( dim_country[static_quadrant], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 01 Global Score
+		lineageTag: 98ba0594-b23a-4954-b244-c9c46c6ed0f9
+
+	measure 'Static Quadrant (Benchmark)' = LOOKUPVALUE ( dim_country[static_quadrant], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 01 Global Score
+		lineageTag: 7d63d707-ec70-474f-8898-0fa4d28c08b9
+
+	measure Exports = CALCULATE ( SUM ( fact_trade[value_usd] ), dim_flow[flow_code] = "X" )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade
+		lineageTag: 630243d8-8e2d-4870-9bd4-d42cb91af4b2
+
+	measure Imports = CALCULATE ( SUM ( fact_trade[value_usd] ), dim_flow[flow_code] = "M" )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade
+		lineageTag: b7d57193-aac6-4030-baf0-cb142d2770e3
+
+	measure 'Trade Balance' = [Exports] - [Imports]
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade
+		lineageTag: 6d1ef687-2078-4ac4-93fe-e81e109dc1e2
+
+	measure 'Coverage Ratio' = DIVIDE ( [Exports], [Imports] )
+		formatString: 0.00
+		displayFolder: 02 Trade
+		lineageTag: 1fe2b6a2-8de9-4bb2-b89b-5d88cbcdbe81
+
+	measure 'World Export Share' = DIVIDE ( [Exports], CALCULATE ( [Exports], REMOVEFILTERS ( dim_country ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Trade
+		lineageTag: 4c4afcf1-7f9b-46c9-a611-327f67c65141
+
+	measure 'Export Partner Share' = DIVIDE ( [Exports], CALCULATE ( [Exports], REMOVEFILTERS ( dim_partner ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Trade
+		lineageTag: 6b42496a-e225-418c-8539-b7b51d7ec465
+
+	measure 'Exports PY' =
+			VAR _year = SELECTEDVALUE ( dim_year[year] )
+			RETURN CALCULATE ( [Exports], REMOVEFILTERS ( dim_year ), dim_year[year] = _year - 1 )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade
+		lineageTag: d069986f-f81d-4bea-94c9-b8a44f48bbdd
+
+	measure 'Export Growth' = DIVIDE ( [Exports] - [Exports PY], [Exports PY] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 02 Trade
+		lineageTag: 6705d594-dfa8-4207-8e88-1bf84ba927bb
+
+	measure 'Exports (Focus)' = CALCULATE ( [Exports], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: $#,0,,," bn";-$#,0,,," bn"
+		displayFolder: 02 Trade\Focus
+		lineageTag: fa66a1d0-1f03-4430-9758-a999b04fe363
+
+	measure 'Imports (Focus)' = CALCULATE ( [Imports], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ))
+		formatString: $#,0,,," bn";-$#,0,,," bn"
+		displayFolder: 02 Trade\Focus
+		lineageTag: c82055d2-faf5-4067-92d3-d8e1f599d4bb
+
+	measure 'Trade Balance (Focus)' = CALCULATE ( [Trade Balance], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade\Focus
+		lineageTag: 7145efbb-d064-483c-906c-d8d8859fbba7
+
+	measure 'Coverage Ratio (Focus)' = CALCULATE ( [Coverage Ratio], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0%
+		displayFolder: 02 Trade\Focus
+		lineageTag: 90c89f85-45be-44fb-a049-763216d39f95
+
+	measure 'World Export Share (Focus)' = CALCULATE ( [World Export Share], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 02 Trade\Focus
+		lineageTag: 59059a9f-4ba5-43d9-b7c0-d400bc0d1604
+
+	measure 'Butterfly Imports' =
+			VAR _y = [Selected Year]
+			RETURN - CALCULATE ( [Imports (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: #,0,,,;#,0,,,
+		displayFolder: 02 Trade\Focus
+		lineageTag: ff8fe951-3810-4a7f-8bb0-5ce07e79a344
+
+	measure 'Butterfly Exports' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Exports (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: #,0,,,;#,0,,,
+		displayFolder: 02 Trade\Focus
+		lineageTag: a4a69c18-bacb-4a61-8aae-188351a8aee2
+
+	measure 'Total Trade (Focus)' = [Butterfly Exports] - [Butterfly Imports]
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 02 Trade\Focus
+		lineageTag: 0f2e0e35-4dbe-4d1a-9438-b0caf0c24e14
+
+	measure 'Group Median – Coverage Ratio' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection,
+			                    Comparison_Country[entity_key] IN _selection,
+			                    Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _groupWithData =
+			    FILTER (
+			        _group,
+			        VAR _k = Comparison_Country[entity_key]
+			        RETURN NOT ISBLANK ( CALCULATE ( [Coverage Ratio], dim_country[entity_key] = _k ) )
+			    )
+			RETURN
+			    MEDIANX (
+			        _groupWithData,
+			        VAR _k = Comparison_Country[entity_key]
+			        RETURN CALCULATE ( [Coverage Ratio], dim_country[entity_key] = _k )
+			    )
+		formatString: 0%
+		displayFolder: 02 Trade\Benchmarks
+		lineageTag: edd0bb36-2e3d-4e6d-848a-13a3f1b40fab
+
+	measure 'Size Profile (Focus)' = LOOKUPVALUE ( dim_country[size_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: fd7f070a-9b05-4b13-a211-5caaf458ee19
+
+	measure 'Balance Profile (Focus)' = LOOKUPVALUE ( dim_country[balance_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 71d683a3-2b65-4d65-87fb-0e49cfec0a96
+
+	measure 'Growth Profile (Focus)' = LOOKUPVALUE ( dim_country[growth_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: ca9557c8-ff12-4b73-9f2b-8f9763345333
+
+	measure 'Stability Profile (Focus)' = LOOKUPVALUE ( dim_country[stability_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 00ae4b74-caca-434e-946e-4c08b2fab5ab
+
+	measure 'Consistency Profile (Focus)' = LOOKUPVALUE ( dim_country[consistency_profile], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 947cc7b4-1d2c-40bd-995b-652ae1bbe110
+
+	measure 'Size Profile (Benchmark)' = LOOKUPVALUE ( dim_country[size_profile], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 9931d206-3d49-40fa-a340-6aa8b8d6614f
+
+	measure 'Balance Profile (Benchmark)' = LOOKUPVALUE ( dim_country[balance_profile], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 67d17fb7-4390-4503-a7f5-8cb1e3bd571a
+
+	measure 'Growth Profile (Benchmark)' = LOOKUPVALUE ( dim_country[growth_profile], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: dde209fa-2023-42e3-a321-c5e46dfc100f
+
+	measure 'Stability Profile (Benchmark)' = LOOKUPVALUE ( dim_country[stability_profile], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: cc99fcc2-5b3e-47c7-abcd-79df07a1ee17
+
+	measure 'Consistency Profile (Benchmark)' = LOOKUPVALUE ( dim_country[consistency_profile], dim_country[entity_key], [Benchmark Country Key] )
+		displayFolder: 03 Structural Profile
+		lineageTag: 7cc7cee8-8169-464e-ba27-d17c5d2510be
+
+	measure 'Structural Score (Focus)' = CALCULATE ( MAX ( country_scores[f_norm_rank] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.000
+		displayFolder: 03 Structural Profile
+		lineageTag: e9cc936a-2919-423a-b563-9756fc85e485
+
+	measure 'Structural Score (Benchmark)' = CALCULATE ( MAX ( country_scores[f_norm_rank] ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.000
+		displayFolder: 03 Structural Profile
+		lineageTag: 0fc283f9-c2c1-40d2-a502-1df7eecccd48
+
+	measure 'Export CAGR (Focus)' = CALCULATE ( AVERAGE ( fact_macro_dynamics[cagr] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_indicator ), dim_indicator[indicator_code] = "NE.EXP.GNFS.CD" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Structural Profile
+		lineageTag: 8bcd577d-afe7-4872-9e51-ab69c67bc0d1
+
+	measure 'GDP CAGR (Focus)' = CALCULATE ( AVERAGE ( fact_macro_dynamics[cagr] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_indicator ), dim_indicator[indicator_code] = "NY.GDP.MKTP.CD" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 03 Structural Profile
+		lineageTag: 0a7db237-a264-4de6-938d-b64eedf39795
+
+	measure 'Import Partner Share' = DIVIDE ( [Imports], CALCULATE ( [Imports], REMOVEFILTERS ( dim_partner ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency
+		lineageTag: c9f95c18-09dd-459c-b1a3-03f852b5214b
+
+	measure 'HHI Imports' =
+			VAR _total = CALCULATE ( [Imports], REMOVEFILTERS ( dim_partner ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_year[year] ) && HASONEVALUE ( dim_country[entity_key] ),
+			        SUMX (
+			            VALUES ( dim_partner[partner_key] ),
+			            DIVIDE ( CALCULATE ( [Imports] ), _total ) ^ 2
+			        )
+			    )
+		formatString: 0.000
+		displayFolder: 04 Dependency
+		lineageTag: 28fb2271-c3f9-4cd6-b3f0-2c7629814f42
+
+	measure 'Top Import Partner' =
+			VAR _key =
+			    MAXX ( TOPN ( 1, VALUES ( dim_partner[partner_key] ), [Imports], DESC ),
+			           dim_partner[partner_key] )
+			RETURN
+			    IF ( HASONEVALUE ( dim_year[year] ),
+			         LOOKUPVALUE ( dim_partner[partner], dim_partner[partner_key], _key ) )
+		displayFolder: 04 Dependency
+		lineageTag: a213378c-846c-494e-b472-781126b171f1
+
+	measure 'Top Import Partner Share' =
+			IF ( HASONEVALUE ( dim_year[year] ),
+			     MAXX ( VALUES ( dim_partner[partner_key] ), [Import Partner Share] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency
+		lineageTag: 87b06807-3560-478c-a038-1742773661e8
+
+	measure 'Dependency (Focus)' =
+			VAR _y = [Selected Year]
+			RETURN
+			    CALCULATE ( SUM ( fact_bilateral_dependency[dependency] ),
+			        TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ),
+			        REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\Focus
+		lineageTag: ed766351-debd-4481-b496-1f831fa1fe63
+
+	measure 'Reverse Dependency (Focus)' =
+			VAR _y = [Selected Year]
+			RETURN
+			    CALCULATE ( SUM ( fact_bilateral_dependency[dependency_reverse] ),
+			        TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ),
+			        REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\Focus
+		lineageTag: 171ea862-2d51-4bbc-8611-b3af61b02e2d
+
+	measure 'Critical Partners (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( SELECTEDVALUE ( fact_risk_annual[n_critical] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0
+		displayFolder: 04 Dependency\KPI
+		lineageTag: ddaf15d7-8b75-4216-af58-87ff75dbda43
+
+	measure 'Critical Partners (Benchmark KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( SELECTEDVALUE ( fact_risk_annual[n_critical] ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 9b234440-c78c-4d6d-9d11-9b56e0af25d9
+
+	measure 'Bilateral Profile (Focus)' = CALCULATE ( SELECTEDVALUE ( fact_risk_annual[profile_score_global] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		displayFolder: 05 Bilateral Profile
+		lineageTag: db60de42-1d3d-44d6-a6f3-fdf2f01c02f7
+
+	measure 'Bilateral Profile (Benchmark)' = CALCULATE ( SELECTEDVALUE ( fact_risk_annual[profile_score_global] ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 65151875-86d5-4b9c-9ad8-668a0580db13
+
+	measure 'Bilateral Score (Focus)' = CALCULATE ( AVERAGE ( fact_risk_annual[score_global] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.000
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 86750d03-f2fc-4a5b-87ff-c51e40e64686
+
+	measure 'Bilateral Score (Benchmark)' = CALCULATE ( AVERAGE ( fact_risk_annual[score_global] ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.000
+		displayFolder: 05 Bilateral Profile
+		lineageTag: c247fa5f-fda2-45d1-be74-26311507b68d
+
+	measure 'Bilateral Profile Full Period (Focus)' = LOOKUPVALUE ( dim_country[profile_full_periode], dim_country[entity_key], [Focus Country Key] )
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 91ee33b7-4b9d-4cea-aad3-e68df579dece
+
+	measure 'Bilateral Stability (Focus)' = CALCULATE ( MAX ( country_scores[stability_score] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0%
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 1c7838ee-29a3-4348-8ff3-0aac6347c7cd
+
+	measure 'Bilateral Stability (Benchmark)' = CALCULATE ( MAX ( country_scores[stability_score] ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		formatString: 0%
+		displayFolder: 05 Bilateral Profile
+		lineageTag: ec528965-74c9-4337-bef9-e398a695bd65
+
+	measure 'Indicator Value' = IF ( HASONEVALUE ( dim_indicator[indicator_key] ), AVERAGE ( fact_macro[value] ) )
+		displayFolder: 06 Macro
+		lineageTag: 0617c2dc-a744-4143-9d61-c4d7d10ebb10
+
+	measure 'Pillar Weight' = SUM ( bridge_indicator_pillar[weight] )
+		formatString: +0.00;-0.00;""
+		displayFolder: 06 Macro
+		lineageTag: 33ed2a51-44fd-4232-af9b-d133c862f892
+
+	measure 'Trade Openness' = CALCULATE ( AVERAGE ( fact_macro[value] ), REMOVEFILTERS ( dim_indicator ), dim_indicator[indicator_code] = "NE.TRD.GNFS.ZS" )
+		formatString: 0.0"%"
+		displayFolder: 06 Macro
+		lineageTag: 604e5f61-b68b-48c7-a7c7-1d475ee43e81
+
+	measure 'Indicator Value (Focus)' = CALCULATE ( [Indicator Value], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		displayFolder: 06 Macro\Focus
+		lineageTag: 5b20d923-656c-4705-bcd6-fe9cd0c076d1
+
+	measure 'CAGR (Focus)' =
+			CALCULATE ( AVERAGE ( fact_macro_dynamics[cagr] ),
+			            TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06 Macro\Focus
+		lineageTag: 5b853d85-0119-4e86-b183-43f1e8b3da4d
+
+	measure 'Group Median – Indicator' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection,
+			                    Comparison_Country[entity_key] IN _selection,
+			                    Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _groupWithData =
+			    FILTER ( _group,
+			        VAR _k = Comparison_Country[entity_key]
+			        RETURN NOT ISBLANK ( CALCULATE ( [Indicator Value], dim_country[entity_key] = _k ) ) )
+			RETURN
+			    MEDIANX ( _groupWithData,
+			        VAR _k = Comparison_Country[entity_key]
+			        RETURN CALCULATE ( [Indicator Value], dim_country[entity_key] = _k ) )
+		displayFolder: 06 Macro\Benchmarks
+		lineageTag: bae91267-46c3-4220-ad85-aea323c9f825
+
+	measure 'Exports (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Exports (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 07 KPI
+		lineageTag: 1b95ce53-cfd8-4d5b-9c98-7f5f3149e658
+
+	measure 'Imports (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Imports (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 07 KPI
+		lineageTag: 10dcf094-bcc9-4e6a-bfd6-bd01c0c193c9
+
+	measure 'Trade Balance (KPI)' = [Exports (KPI)] - [Imports (KPI)]
+		formatString: $#,0.0,,,"bn";-$#,0.0,,,"bn"
+		displayFolder: 07 KPI
+		lineageTag: 295dd4a2-51a0-4ad4-b20a-ae13b3d1524e
+
+	measure 'Coverage Ratio (KPI)' = DIVIDE ( [Exports (KPI)], [Imports (KPI)] )
+		formatString: 0%
+		displayFolder: 07 KPI
+		lineageTag: 0c919ab8-ce2b-440a-94f4-88481efb448d
+
+	measure 'GDP per Capita (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN
+			    CALCULATE ( AVERAGE ( fact_macro[value] ),
+			        TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ),
+			        REMOVEFILTERS ( dim_indicator ), dim_indicator[indicator_code] = "NY.GDP.PCAP.CD",
+			        REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: $#,0
+		displayFolder: 07 KPI
+		lineageTag: a362961a-b436-488e-8991-c73cd1461a98
+
+	measure 'Unemployment (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN
+			    CALCULATE ( AVERAGE ( fact_macro[value] ),
+			        TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ),
+			        REMOVEFILTERS ( dim_indicator ), dim_indicator[indicator_code] = "SL.UEM.TOTL.ZS",
+			        REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0"%"
+		displayFolder: 07 KPI
+		lineageTag: 28377404-81cb-4455-ac08-6e8780d7e2ff
+
+	measure 'Export Rank (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _focus = [Focus Country Key]
+			VAR _tbl =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( fact_trade[reporter_key] ), "@x", [Exports] ),
+			        REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y
+			    )
+			VAR _me = MAXX ( FILTER ( _tbl, fact_trade[reporter_key] = _focus ), [@x] )
+			RETURN COUNTROWS ( FILTER ( _tbl, [@x] > _me ) ) + 1
+		formatString: 0
+		displayFolder: 07 KPI
+		lineageTag: 0b338b06-c303-43d0-be35-207644422cf6
+
+	measure 'Coverage Ratio (Median 15–24)' = MEDIANX ( FILTER ( VALUES ( dim_year[year] ), NOT ISBLANK ( [Coverage Ratio] ) ), [Coverage Ratio] )
+		formatString: 0%;-0%;0%
+		displayFolder: 08 Comparison Matrix
+		lineageTag: b0195764-b697-4934-b0b8-5e7b12d4ab29
+
+	measure 'Export Growth (Median 15–24)' = MEDIANX ( FILTER ( VALUES ( dim_year[year] ), NOT ISBLANK ( [Export Growth] ) ), [Export Growth] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 40a0f4a5-f0e7-4863-ab82-a85ceef38238
+
+	measure 'HHI Imports (Median 15–24)' = MEDIANX ( FILTER ( VALUES ( dim_year[year] ), NOT ISBLANK ( [HHI Imports] ) ), [HHI Imports] )
+		formatString: 0.000
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 84c28566-32e4-4a58-b1db-e824ee097fbf
+
+	measure 'Trade Openness (Median 15–24)' = MEDIANX ( FILTER ( VALUES ( dim_year[year] ), NOT ISBLANK ( [Trade Openness] ) ), [Trade Openness] )
+		formatString: 0.0"%"
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 42d63a63-9bc6-4b69-9220-0ae5e2cb657d
+
+	measure 'Health Value Rank' = MAX ( country_scores[health_value_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 4ddeb5ce-2508-4a23-8101-c6b79c161497
+
+	measure 'Health Growth Rank' = MAX ( country_scores[health_growth_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 9e21fcfb-91a1-41f4-9422-0b0264cfa8d3
+
+	measure 'Performance Value Rank' = MAX ( country_scores[performance_value_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: b25c4279-b105-4bd9-b749-e65753250820
+
+	measure 'Performance Growth Rank' = MAX ( country_scores[performance_growth_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: a589b6de-98ea-4921-b273-20af666a8596
+
+	measure 'Competitiveness Value Rank' = MAX ( country_scores[competitiveness_value_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 37a19f83-d682-4162-89c6-4097ec62fbaa
+
+	measure 'Competitiveness Growth Rank' = MAX ( country_scores[competitiveness_growth_rank] )
+		formatString: 0
+		displayFolder: 08 Comparison Matrix
+		lineageTag: 26af7764-6fad-4bb3-8460-0f8896439f61
+
+	measure 'Rank Subtitle' = [Benchmark Country Name] & ": #" & CALCULATE ( [Combined Score Rank], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) ) & " · out of " & [Countries Scored] & " countries"
+		displayFolder: 09 Labels
+		lineageTag: 88d9c696-9567-454c-85f6-c46b6f252b3c
+
+	measure 'Score Breakdown Subtitle' =
+			VAR _f = TREATAS ( { [Focus Country Key] }, dim_country[entity_key] )
+			VAR _s = CALCULATE ( [Structural Strength], _f )
+			VAR _b = CALCULATE ( [Bilateral Resilience], _f )
+			RETURN "0.7 × structural (" & FORMAT ( _s, "0.000" ) & ") + 0.3 × bilateral (" & FORMAT ( _b, "0.000" ) & ")"
+		displayFolder: 09 Labels
+		lineageTag: a7a2c098-2843-4c64-b244-f2516751aaf8
+
+	measure 'Profile Subtitle' =
+			VAR _p = [Combined Profile (Focus)]
+			VAR _n = COUNTROWS ( FILTER ( ALL ( dim_country ), dim_country[combined_profile] = _p ) )
+			RETURN "Meta-profile: " & [Meta Profile (Focus)] & " · " & _n & " countries in this profile"
+		displayFolder: 09 Labels
+		lineageTag: 9fb8dabb-e89e-4297-816d-c70c31200954
+
+	measure 'Quadrant Subtitle' = "Static quadrant: " & [Static Quadrant (Focus)] & " · " & [Benchmark Country Name] & ": " & [Static Quadrant (Benchmark)]
+		displayFolder: 09 Labels
+		lineageTag: 53ce172d-40ea-4d87-854d-20ce4cf5bd48
+
+	measure 'Trade-led Text' = "Exports " & FORMAT ( [Export CAGR (Focus)], "+0.0%;-0.0%" ) & "/yr vs GDP " & FORMAT ( [GDP CAGR (Focus)], "+0.0%;-0.0%" ) & "/yr (2015–2024, current USD)"
+		displayFolder: 09 Labels
+		lineageTag: d1ecb4d3-f18c-48bf-8c96-05a7022999c9
+
+	measure 'Benchmark Color' = IF ( SELECTEDVALUE ( dim_country[entity_key] ) = [Benchmark Country Key], "#2E6DB4", IF ( SELECTEDVALUE ( dim_country[entity_key] ) = [Focus Country Key], "#E8590C", "#B8C0CC" ) )
+		displayFolder: 10 Colors
+		lineageTag: 516d84f2-9f1e-4351-b5ff-b073949b508e
+
+	measure 'Quadrant Subtitle Color' = IF ( [Static Quadrant (Focus)] = "Vulnerable", "#B42318", "#5B6576" )
+		displayFolder: 10 Colors
+		lineageTag: 1e664f72-5dca-4c9a-8cff-53e305c3e9cf
+
+	measure 'Point Size' =
+			
+			VAR _k = SELECTEDVALUE ( dim_country[entity_key] )
+			RETURN IF ( _k = [Focus Country Key] || _k = [Benchmark Country Key], 3, 1 )
+		formatString: 0
+		displayFolder: 10 Colors
+		lineageTag: 6fb125d8-d71e-4758-b024-b50b6f065001
+
+	measure 'Scatter Subtitle' =
+			
+			[Countries Scored] & " countries · " & [Focus Country Name] & " in orange, "
+			    & [Benchmark Country Name] & " in blue"
+		displayFolder: 09 Labels
+		lineageTag: 2bede312-6dbe-4807-a38d-a74e4fa0ea1f
+
+	measure 'Rank Chart Color' =
+			
+			VAR _k = SELECTEDVALUE ( dim_country[entity_key] )
+			RETURN
+			    SWITCH ( TRUE (),
+			        _k = [Focus Country Key], "#E8590C",
+			        _k = [Benchmark Country Key], "#2E6DB4",
+			        [Show In Comparison] = 1, "#1F3A5F",
+			        "#B8C0CC" )
+		displayFolder: 10 Colors
+		lineageTag: eafcacc2-c5a5-439a-a5c4-0358c980fbe6
+
+	measure 'Show In Rank Window' =
+			
+			VAR _n = [Countries Scored]
+			VAR _focus = [Focus Country Key]
+			VAR _f = CALCULATE ( [Combined Score Rank], REMOVEFILTERS ( dim_country ), TREATAS ( { _focus }, dim_country[entity_key] ) )
+			VAR _start = MAX ( 1, MIN ( _f - 7, _n - 14 ) )
+			VAR _r = [Combined Score Rank]
+			VAR _k = SELECTEDVALUE ( dim_country[entity_key] )
+			VAR _inGroup =
+			    IF ( ISFILTERED ( Comparison_Country ),
+			        _k IN VALUES ( Comparison_Country[entity_key] ),
+			        _k IN CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _r )
+			        && ( _r <= 3 || ( _r >= _start && _r <= _start + 14 ) || _k = [Benchmark Country Key] || _inGroup ), 1 )
+		formatString: 0
+		displayFolder: 01 Global Score
+		lineageTag: 6e5eab37-0b0d-4639-bf7a-6742ec5182e3
+
+	measure 'Exports Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _cur = [Exports (KPI)]
+			VAR _prev = CALCULATE ( [Exports (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN DIVIDE ( _cur - _prev, _prev )
+		displayFolder: 07 KPI
+		lineageTag: 29d77b30-f709-4944-bd4b-befd863b28cf
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+0.0% ""vs " & _p & """;-0.0% ""vs " & _p & """"
+
+	measure 'Exports Display (KPI)' =
+			VAR _v = [Exports (KPI)]
+			VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+			RETURN DIVIDE ( _v, _u )
+		displayFolder: 07 KPI
+		lineageTag: b9937f1f-5ad7-4c20-a4f6-f4262e79425f
+
+		formatStringDefinition =
+				VAR _v = [Exports (KPI)]
+				VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+				VAR _s = SWITCH ( _u, 1e9, " bn", 1e6, " M", " K" )
+				VAR _d = IF ( ABS ( DIVIDE ( _v, _u ) ) >= 100, "0", "0.0" )
+				RETURN "$#,"&_d&"""" & _s & """"
+
+	measure 'Imports Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _prev = CALCULATE ( [Imports (KPI)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN DIVIDE ( [Imports (KPI)] - _prev, _prev )
+		displayFolder: 07 KPI
+		lineageTag: 84279905-d72e-443e-a5d3-b123ed550035
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+0.0% ""vs " & _p & """;-0.0% ""vs " & _p & """"
+
+	measure 'Trade Balance Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _prev = CALCULATE ( [Trade Balance (KPI)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN DIVIDE ( [Trade Balance (KPI)] - _prev, 1e9 )
+		displayFolder: 07 KPI
+		lineageTag: b9f57953-4565-49b3-978a-1117115c6845
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+$#,0.0"" bn vs " & _p & """;-$#,0.0"" bn vs " & _p & """"
+
+	measure 'Coverage Ratio Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _prev = CALCULATE ( [Coverage Ratio (KPI)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN ( [Coverage Ratio (KPI)] - _prev ) * 100
+		displayFolder: 07 KPI
+		lineageTag: 8fb857aa-d7dc-4571-9499-de116688ec7c
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+0.0"" pts vs " & _p & """;-0.0"" pts vs " & _p & """"
+
+	measure 'GDP per Capita Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _prev = CALCULATE ( [GDP per Capita (KPI)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN DIVIDE ( [GDP per Capita (KPI)] - _prev, _prev )
+		displayFolder: 07 KPI
+		lineageTag: 001a4611-af97-4671-a77a-3a0a9be41a2b
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+0.0% ""vs " & _p & """;-0.0% ""vs " & _p & """"
+
+	measure 'Unemployment Change vs PY (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _prev = CALCULATE ( [Unemployment (KPI)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+			RETURN [Unemployment (KPI)] - _prev
+		displayFolder: 07 KPI
+		lineageTag: 7c07bf8a-3d0e-45cb-a5a7-78901b840cd0
+
+		formatStringDefinition =
+				VAR _p = [Selected Year] - 1
+				RETURN "+0.0"" pts vs " & _p & """;-0.0"" pts vs " & _p & """"
+
+	measure 'GDP per Capita Display (KPI)' = DIVIDE ( [GDP per Capita (KPI)], 1000 )
+		formatString: $#,0.0" K"
+		displayFolder: 07 KPI
+		lineageTag: df0aa2bd-0a14-4f1c-aa30-01ffecb7c654
+
+	measure 'Matrix Title' = [Focus Country Name] & " vs Comparison Group"
+		displayFolder: 09 Labels
+		lineageTag: 70b55938-8ada-4ec3-b396-61593f27da9a
+
+	measure 'Trade Unit (Focus)' =
+			VAR _m = MAXX ( ALL ( dim_year[year] ), MAX ( [Exports (Focus)], [Imports (Focus)] ) )
+			RETURN SWITCH ( TRUE (), _m >= 1e9, 1e9, _m >= 1e6, 1e6, 1e3 )
+		formatString: 0
+		displayFolder: 02 Trade\Focus
+		lineageTag: 38826295-b8bf-42ce-885f-72c2f69bb155
+
+	measure 'Trade Unit Label (Focus)' =
+			
+			SWITCH ( [Trade Unit (Focus)], 1e9, "bn", 1e6, "M", "K" )
+		displayFolder: 02 Trade\Focus
+		lineageTag: 56a0e0e3-f4ae-4a0e-9ff8-1b0f4515994a
+
+	measure 'Exports Chart (Focus)' = DIVIDE ( [Exports (Focus)], [Trade Unit (Focus)] )
+		displayFolder: 02 Trade\Focus
+		lineageTag: 669f89a3-fe68-4574-a4f8-cc73712a5c70
+
+		formatStringDefinition = "$#,0"" " & [Trade Unit Label (Focus)] & """"
+
+	measure 'Imports Chart (Focus)' = DIVIDE ( [Imports (Focus)], [Trade Unit (Focus)] )
+		displayFolder: 02 Trade\Focus
+		lineageTag: 09681dc3-7d02-4032-b5ae-d370716ded58
+
+		formatStringDefinition = "$#,0"" " & [Trade Unit Label (Focus)] & """"
+
+	measure 'Structural Profile Value (Focus)' =
+			
+			SWITCH ( SELECTEDVALUE ( Structural_Dimension[dimension] ),
+			    "Size", [Size Profile (Focus)], "Balance", [Balance Profile (Focus)],
+			    "Growth", [Growth Profile (Focus)], "Stability", [Stability Profile (Focus)],
+			    "Consistency", [Consistency Profile (Focus)], "Static quadrant", [Static Quadrant (Focus)],
+			    "Structural score", FORMAT ( [Structural Score (Focus)], "0.000" ) )
+		displayFolder: 03 Structural Profile
+		lineageTag: 996332ef-ae20-4c98-b333-6623ae2ff896
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Structural Profile Value (Benchmark)' =
+			
+			SWITCH ( SELECTEDVALUE ( Structural_Dimension[dimension] ),
+			    "Size", [Size Profile (Benchmark)], "Balance", [Balance Profile (Benchmark)],
+			    "Growth", [Growth Profile (Benchmark)], "Stability", [Stability Profile (Benchmark)],
+			    "Consistency", [Consistency Profile (Benchmark)], "Static quadrant", [Static Quadrant (Benchmark)],
+			    "Structural score", FORMAT ( [Structural Score (Benchmark)], "0.000" ) )
+		displayFolder: 03 Structural Profile
+		lineageTag: 2d66af1a-508b-458f-b7cf-2a6d518cf72a
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	measure 'Coverage Ratio (Benchmark)' = CALCULATE ( [Coverage Ratio], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		formatString: 0%
+		displayFolder: 02 Trade\Benchmarks
+		lineageTag: 65aa1745-51fe-4eb0-9d13-d1deb95adc71
+
+	measure 'Imports Display (KPI)' =
+			VAR _v = [Imports (KPI)]
+			VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+			RETURN DIVIDE ( _v, _u )
+		displayFolder: 07 KPI
+		lineageTag: c8cf81be-9bb7-4305-9abb-511bed7679ec
+
+		formatStringDefinition =
+				VAR _v = [Imports (KPI)]
+				VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+				VAR _s = SWITCH ( _u, 1e9, " bn", 1e6, " M", " K" )
+				VAR _d = IF ( ABS ( DIVIDE ( _v, _u ) ) >= 100, "0", "0.0" )
+				RETURN "$#,"&_d&"""" & _s & """"
+
+	measure 'Trade Balance Display (KPI)' =
+			VAR _v = [Trade Balance (KPI)]
+			VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+			RETURN DIVIDE ( _v, _u )
+		displayFolder: 07 KPI
+		lineageTag: 23379b80-98f9-44f0-baa1-397c70329e1e
+
+		formatStringDefinition =
+				VAR _v = [Trade Balance (KPI)]
+				VAR _u = SWITCH ( TRUE (), ABS ( _v ) >= 1e9, 1e9, ABS ( _v ) >= 1e6, 1e6, 1e3 )
+				VAR _s = SWITCH ( _u, 1e9, " bn", 1e6, " M", " K" )
+				VAR _d = IF ( ABS ( DIVIDE ( _v, _u ) ) >= 100, "0", "0.0" )
+				RETURN "$#,"&_d&"""" & _s & """"
+
+	measure 'Butterfly Imports Chart' = DIVIDE ( [Butterfly Imports], [Trade Unit (Focus)] )
+		formatString: #,0;#,0
+		displayFolder: 02 Trade\Focus
+		lineageTag: 2eec6aca-bc51-4225-be24-d13536ea9988
+
+	measure 'Butterfly Exports Chart' = DIVIDE ( [Butterfly Exports], [Trade Unit (Focus)] )
+		formatString: #,0;#,0
+		displayFolder: 02 Trade\Focus
+		lineageTag: 3bb64e03-617c-477e-9cce-3f62a6008289
+
+	measure 'Structural Profile Title' = [Focus Country Name] & " vs " & [Benchmark Country Name]
+		displayFolder: 09 Labels
+		lineageTag: f5f504d5-4764-4fee-8715-63f76de2d84b
+
+	measure 'Butterfly Subtitle' = "Current USD " & [Trade Unit Label (Focus)] & " · " & [Selected Year] & " · sorted by total trade"
+		displayFolder: 09 Labels
+		lineageTag: 3b3f7387-021e-418b-bd2b-b026c745e8a4
+
+	measure 'Trade Chart Subtitle' = "Current USD " & [Trade Unit Label (Focus)] & " · orange area = trade deficit"
+		displayFolder: 09 Labels
+		lineageTag: 98fb3922-8c15-4ecd-abdb-6cdb0017f4f4
+
+	measure 'Coverage Subtitle' = "Exports / imports · dashed line = balance (100%) · grey = comparison group median"
+		displayFolder: 09 Labels
+		lineageTag: 02d6a3e7-3ba6-46a3-be3e-5e469bda74d9
+
+	measure 'Text Color Default' = "#1B2330"
+		displayFolder: 10 Colors
+		lineageTag: a35addd1-01f3-40db-8fd5-57967c1520d3
+
+	measure 'Bilateral Profile (Role)' = ```
+			
+			SWITCH ( SELECTEDVALUE ( Country_Role[role] ),
+			    "Focus", [Bilateral Profile (Focus)],
+			    "Benchmark", [Bilateral Profile (Benchmark)] )
+			
+			```
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 62df29d9-8a7b-4b7b-9a61-360bb20c6736
+
+	measure 'Bilateral Profile Short (Role)' = ```
+			
+			SWITCH ( [Bilateral Profile (Role)],
+			    "Robust", "Robust",
+			    "Stable but Concentrated", "Concentrated",
+			    "Vulnerable", "Vulnerable",
+			    "Critical Dependency", "Critical" )
+			
+			```
+		displayFolder: 05 Bilateral Profile
+		lineageTag: d3c57434-6fb7-4a4a-9475-d5dfeeeaccc3
+
+	measure 'Bilateral Profile Color (Role)' =
+			
+			SWITCH ( [Bilateral Profile (Role)],
+			    "Robust", "#8CC7A1",
+			    "Stable but Concentrated", "#F4B183",
+			    "Vulnerable", "#E8590C",
+			    "Critical Dependency", "#B42318",
+			    "#EDF0F4" )
+		displayFolder: 10 Colors
+		lineageTag: ca85b048-87f2-4558-94e0-466363b2c02b
+
+	measure 'Dependency Level (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _lvl = CALCULATE ( SELECTEDVALUE ( fact_bilateral_dependency[dep_level] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			RETURN IF ( ISBLANK ( _lvl ), "no " & _y & " data", _lvl )
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 427da906-9815-40d4-b34d-ddeb6feb0dbc
+
+	measure 'HHI Bench Label' = [Benchmark Country Name] & ": " & FORMAT ( [HHI (Flow Benchmark KPI)], "0.000" )
+		displayFolder: 09 Labels
+		lineageTag: fd5f05e4-d1fd-4cb9-a1a2-e2702fd6bde2
+
+	measure 'HHI Note' =
+			VAR _h15 = CALCULATE ( [HHI (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+			RETURN [Selected Flow] & " · " & FORMAT ( _h15, "0.000" ) & " in 2015 (higher = more concentrated)"
+		displayFolder: 09 Labels
+		lineageTag: 53dc8122-9553-4851-a359-850d40b689e4
+
+	measure 'Top Share Bench Label' = [Benchmark Country Name] & ": " & FORMAT ( [Top Partner Share (Flow Benchmark KPI)], "0.0%" )
+		displayFolder: 09 Labels
+		lineageTag: b6da0d63-2096-4736-af38-64aa991d0269
+
+	measure 'Top Share Note' =
+			VAR _role = IF ( [Selected Flow] = "Exports", "top market", "top supplier" )
+			RETURN [Top Partner (Flow KPI)] & " (" & _role & " of " & [Focus Country Name] & ") · " & [Top Partner (Flow Benchmark KPI)] & " for " & [Benchmark Country Name]
+		displayFolder: 09 Labels
+		lineageTag: 28fe21bb-0cf4-485e-b505-221a42bb0b1d
+
+	measure 'Critical Partners 2015 (Focus)' = CALCULATE ( SELECTEDVALUE ( fact_risk_annual[n_critical] ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+		formatString: 0
+		displayFolder: 04 Dependency\KPI
+		lineageTag: d7f4ef89-3fb2-49a8-a2fe-b39f79ac8e1b
+
+	measure 'Critical Bench Label' = [Benchmark Country Name] & ": " & [Critical Partners (Benchmark KPI)]
+		displayFolder: 09 Labels
+		lineageTag: 889006c3-5b4a-4d4b-824d-96ae5a73e303
+
+	measure 'Critical Note' = "Partners ≥ 15% of total trade · " & [Critical Partners 2015 (Focus)] & " in 2015 (critical threshold: 15%)"
+		displayFolder: 09 Labels
+		lineageTag: af2e9b17-ad71-4fd5-8602-6881d8c856c6
+
+	measure 'Stability Bench Label' = [Benchmark Country Name] & ": " & FORMAT ( [Bilateral Stability (Benchmark)], "0%" )
+		displayFolder: 09 Labels
+		lineageTag: 39696744-2fca-4584-8b7a-d1ac3509bf7b
+
+	measure 'Stability Note' = "Share of years matching the full-period profile"
+		displayFolder: 09 Labels
+		lineageTag: 53f4ed2b-1fff-43f5-9519-542133079426
+
+	measure 'Ribbon Subtitle' = "Each year's profile · full-period profile of " & [Focus Country Name] & ": " & [Bilateral Profile Full Period (Focus)]
+		displayFolder: 09 Labels
+		lineageTag: 2248a527-d200-4a75-abd4-7934604e7dbd
+
+	measure 'Suppliers Title' = IF ( [Selected Flow] = "Exports", "Main Export Markets of ", "Main Suppliers of " ) & [Focus Country Name]
+		displayFolder: 09 Labels
+		lineageTag: aee1ae38-9062-495e-94bf-78290f59b55d
+
+	measure 'Suppliers Subtitle' = "Share of " & LOWER ( [Selected Flow] ) & " in " & [Selected Year] & " and change since 2015 · dependency level = share of total trade"
+		displayFolder: 09 Labels
+		lineageTag: 4b18e6e2-a89e-48bf-b5ff-366810038c90
+
+	measure 'Pillar Level Rank' =
+			SWITCH ( SELECTEDVALUE ( Pillar[pillar] ),
+			    "Economic Health", [Health Value Rank],
+			    "Performance", [Performance Value Rank],
+			    "Competitiveness", [Competitiveness Value Rank] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 263f7bf1-354d-4ddb-8aaf-14df51684819
+
+	measure 'Pillar Growth Rank' =
+			SWITCH ( SELECTEDVALUE ( Pillar[pillar] ),
+			    "Economic Health", [Health Growth Rank],
+			    "Performance", [Performance Growth Rank],
+			    "Competitiveness", [Competitiveness Growth Rank] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: d8e5c5eb-5376-473b-8020-93c8d55da749
+
+	measure 'Pillar Level Rank (Focus)' = CALCULATE ( [Pillar Level Rank], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 0f452e24-6f0d-4a79-a7a9-54b36a69da17
+
+	measure 'Pillar Growth Rank (Focus)' = CALCULATE ( [Pillar Growth Rank], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 44e07731-5ac0-48b1-a7ab-60847e090056
+
+	measure 'Pillar Level Rank (Group Median)' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals = ADDCOLUMNS ( _group, "@v", VAR _k = Comparison_Country[entity_key] RETURN CALCULATE ( [Pillar Level Rank], dim_country[entity_key] = _k ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@v] ) ), [@v] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 0a010c5f-0de9-4ff9-9847-32f0b3a3e9f0
+
+	measure 'Pillar Growth Rank (Group Median)' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals = ADDCOLUMNS ( _group, "@v", VAR _k = Comparison_Country[entity_key] RETURN CALCULATE ( [Pillar Growth Rank], dim_country[entity_key] = _k ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@v] ) ), [@v] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 9897c848-0bbf-4ab7-b394-4c368440c1cb
+
+	measure 'Pillar Countries' = CALCULATE ( COUNTROWS ( country_scores ), NOT ISBLANK ( country_scores[health_value_rank] ), REMOVEFILTERS ( country_scores ), REMOVEFILTERS ( dim_country ) )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 7cbcd619-8539-4157-95f8-963c6d11171e
+
+	measure 'Missing Pillar Indicators (Focus)' =
+			VAR _missing =
+			    FILTER (
+			        ALL ( dim_indicator[short_label], dim_indicator[in_pillars] ),
+			        dim_indicator[in_pillars] = TRUE ()
+			            && ISBLANK ( CALCULATE ( COUNTROWS ( fact_macro ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ) ) )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( _missing ) > 0,
+			         "Unavailable for " & [Focus Country Name] & ": " & CONCATENATEX ( _missing, dim_indicator[short_label], ", " ),
+			         "All pillar indicators available for " & [Focus Country Name] )
+		displayFolder: 09 Labels
+		lineageTag: 172e09bc-db8d-4267-8693-24c3abf7c9d0
+
+	measure 'Composition Subtitle' = "Weights from notebook Indicators · negative = lower is better · " & [Missing Pillar Indicators (Focus)]
+		displayFolder: 09 Labels
+		lineageTag: 9cb23730-4036-4fdb-9fa5-f50179fc527f
+
+	measure 'Indicator Value (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Indicator Value (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: #,0.0
+		displayFolder: 06 Macro\KPI
+		lineageTag: 41f97616-1505-4de5-913f-00212e4a1def
+
+	measure 'Group Median – Indicator (KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Group Median – Indicator], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: #,0.0
+		displayFolder: 06 Macro\KPI
+		lineageTag: 22ae4582-512a-437d-8bbd-1161ec44341f
+
+	measure 'CAGR (Group Median)' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals = ADDCOLUMNS ( _group, "@v", VAR _k = Comparison_Country[entity_key] RETURN CALCULATE ( AVERAGE ( fact_macro_dynamics[cagr] ), dim_country[entity_key] = _k ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@v] ) ), [@v] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 06 Macro\Benchmarks
+		lineageTag: 465a7e14-b1ca-4ef2-a2ca-6dfb334cd660
+
+	measure 'Indicator Note' =
+			IF ( [Indicator Is Rate] = 1,
+			    "Δ 2015–" & [Selected Year] & ": " & FORMAT ( [Indicator Change since 2015 (Focus)], "+0.0;-0.0;0.0" ) & " pts · group "
+			        & FORMAT ( [Indicator Change since 2015 (Group Median)], "+0.0;-0.0;0.0" ) & " pts",
+			    "CAGR " & FORMAT ( [CAGR (Focus)], "+0.0%;-0.0%" ) & "/yr · group " & FORMAT ( [CAGR (Group Median)], "+0.0%;-0.0%" ) & "/yr" )
+		displayFolder: 09 Labels
+		lineageTag: a57f284c-35ff-4521-8592-35fd73e0c1de
+
+	measure 'Indicators Subtitle' = [Focus Country Name] & " (orange) vs " & [Benchmark Country Name] & " (blue) and comparison group median (grey) · value " & [Selected Year]
+		displayFolder: 09 Labels
+		lineageTag: 7258de5f-83c2-412e-a743-c41a67b0dcd7
+
+	measure 'F1 KPI' = "#" & [Combined Score Rank (Focus)]
+		displayFolder: 11 Synthesis
+		lineageTag: 0d378885-da56-431d-a84c-a1908f1fffc7
+
+	measure 'F1 Text' =
+			VAR _y = [Selected Year]
+			VAR _share = CALCULATE ( [World Export Share (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			RETURN
+			    "#" & [Combined Score Rank (Focus)] & " of " & [Countries Scored] & " countries on the combined score (" & [Combined Profile (Focus)] & ") · #"
+			        & [Export Rank (KPI)] & " exporter in " & _y & " with " & FORMAT ( _share, "0.0%" ) & " of world exports"
+		displayFolder: 11 Synthesis
+		lineageTag: e6085afc-f4c3-46d4-a667-1061b52550f1
+
+	measure 'F2 KPI' = FORMAT ( [Coverage Ratio (KPI)], "0%" )
+		displayFolder: 11 Synthesis
+		lineageTag: 6f06d5cc-eed5-4eb6-9c36-8aba71056fca
+
+	measure 'F2 Text' =
+			VAR _years = ALL ( dim_year[year] )
+			VAR _below = COUNTROWS ( FILTER ( _years, [Coverage Ratio (Focus)] < 1 ) )
+			VAR _worst = TOPN ( 1, FILTER ( _years, NOT ISBLANK ( [Trade Balance (Focus)] ) ), [Trade Balance (Focus)], ASC )
+			VAR _wy = MAXX ( _worst, dim_year[year] )
+			VAR _wv = MAXX ( _worst, [Trade Balance (Focus)] )
+			RETURN
+			    "Static quadrant: " & [Static Quadrant (Focus)] & " · coverage ratio below 100% in " & _below & " of " & COUNTROWS ( _years )
+			        & " years · largest deficit in " & _wy & " (" & FORMAT ( _wv / 1e9, "$#,0;-$#,0" ) & " bn)"
+		displayFolder: 11 Synthesis
+		lineageTag: 9443fef7-e04c-4e66-a8fe-f466531017ed
+
+	measure 'Largest Deficit Partner (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _t =
+			    ADDCOLUMNS ( ALL ( dim_partner[partner_key], dim_partner[partner] ),
+			        "@b", CALCULATE ( [Trade Balance (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y ) )
+			RETURN MAXX ( TOPN ( 1, FILTER ( _t, [@b] < 0 ), [@b], ASC ), dim_partner[partner] )
+		displayFolder: 11 Synthesis
+		lineageTag: dac7be14-46ef-4725-b64d-fee59c8028ba
+
+	measure 'Largest Deficit (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _p = [Largest Deficit Partner (KPI)]
+			RETURN CALCULATE ( [Trade Balance (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p, REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: $#,0,,," bn";-$#,0,,," bn"
+		displayFolder: 11 Synthesis
+		lineageTag: 291c768e-2bb0-4f2e-a9d3-24e7ee972290
+
+	measure 'F3 KPI' = FORMAT ( [Largest Deficit (KPI)] / 1e9, "$#,0;-$#,0" ) & " bn"
+		displayFolder: 11 Synthesis
+		lineageTag: c6b85d95-9b4a-4993-a0b0-79420e0c5e24
+
+	measure 'F3 KPI Label' = "deficit with " & [Largest Deficit Partner (KPI)] & " (" & [Selected Year] & ")"
+		displayFolder: 11 Synthesis
+		lineageTag: 3e983079-1ec0-4230-a154-2d4742d0df61
+
+	measure 'F3 Text' =
+			VAR _y = [Selected Year]
+			VAR _p = [Largest Deficit Partner (KPI)]
+			VAR _m = CALCULATE ( [Imports (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p, REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			VAR _x = CALCULATE ( [Exports (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p, REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			RETURN
+			    "Imports from " & _p & " " & IF ( ABS ( _m ) >= 1e9, FORMAT ( _m / 1e9, "$#,0.0" ) & " bn", FORMAT ( _m / 1e6, "$#,0" ) & " M" ) & " vs exports " & IF ( ABS ( _x ) >= 1e9, FORMAT ( _x / 1e9, "$#,0.0" ) & " bn", FORMAT ( _x / 1e6, "$#,0" ) & " M" )
+			        & " in " & _y & " · bilateral coverage " & FORMAT ( DIVIDE ( _x, _m ), "0%" )
+		displayFolder: 11 Synthesis
+		lineageTag: 2ebc7f83-dcb2-4149-8581-b3743f163fc9
+
+	measure 'F4 KPI' =
+			VAR _f = TREATAS ( { [Focus Country Key] }, dim_country[entity_key] )
+			RETURN "#" & CALCULATE ( [Health Growth Rank], _f ) & " · #" & CALCULATE ( [Performance Growth Rank], _f ) & " · #" & CALCULATE ( [Competitiveness Growth Rank], _f )
+		displayFolder: 11 Synthesis
+		lineageTag: 0fc5673d-3ca8-49b0-a764-71a44efd0c23
+
+	measure 'F4 KPI Label' = "growth ranks: Health · Performance · Competitiveness (of " & [Pillar Countries] & ")"
+		displayFolder: 11 Synthesis
+		lineageTag: e0e0aadc-f2db-46c0-bb65-563ed1751c3e
+
+	measure 'F4 Text' =
+			
+			VAR _f = TREATAS ( { [Focus Country Key] }, dim_country[entity_key] )
+			VAR _lv = { CALCULATE ( [Health Value Rank], _f ), CALCULATE ( [Performance Value Rank], _f ), CALCULATE ( [Competitiveness Value Rank], _f ) }
+			VAR _gr = { CALCULATE ( [Health Growth Rank], _f ), CALCULATE ( [Performance Growth Rank], _f ), CALCULATE ( [Competitiveness Growth Rank], _f ) }
+			RETURN
+			    "Level ranks #" & MINX ( _lv, [Value] ) & "–#" & MAXX ( _lv, [Value] )
+			        & " vs growth ranks #" & MINX ( _gr, [Value] ) & "–#" & MAXX ( _gr, [Value] )
+			        & " out of " & [Pillar Countries] & " countries on the three macro pillars"
+		displayFolder: 11 Synthesis
+		lineageTag: c3ba345b-2c4c-43cf-9ccf-63b0793b9e58
+
+	measure 'F1 KPI Label' = "combined score rank / " & [Countries Scored]
+		displayFolder: 11 Synthesis
+		lineageTag: 18fb53a9-95f9-444e-b8fa-adef558c1b52
+
+	measure 'F2 KPI Label' = "coverage ratio " & [Selected Year]
+		displayFolder: 11 Synthesis
+		lineageTag: fda59131-b4dc-4beb-a3e3-ede58aa7cae5
+
+	measure 'Indicator Is Rate' = IF ( CONTAINSSTRING ( SELECTEDVALUE ( dim_indicator[indicator_unit] ), "%" ), 1, 0 )
+		formatString: 0
+		displayFolder: 06 Macro\KPI
+		lineageTag: dc372eda-767b-41af-a3a6-d0c3d54180c5
+
+	measure 'Indicator Change since 2015 (Focus)' =
+			VAR _y = [Selected Year]
+			VAR _v1 = CALCULATE ( [Indicator Value (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			VAR _v0 = CALCULATE ( [Indicator Value (Focus)], REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+			RETURN IF ( NOT ISBLANK ( _v1 ) && NOT ISBLANK ( _v0 ), _v1 - _v0 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 06 Macro\KPI
+		lineageTag: 2910d54f-f5e7-4005-8f32-a963f43cbeae
+
+	measure 'Indicator Change since 2015 (Group Median)' =
+			VAR _y = [Selected Year]
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals =
+			    ADDCOLUMNS ( _group, "@d",
+			        VAR _k = Comparison_Country[entity_key]
+			        VAR _v1 = CALCULATE ( [Indicator Value], dim_country[entity_key] = _k, REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			        VAR _v0 = CALCULATE ( [Indicator Value], dim_country[entity_key] = _k, REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+			        RETURN IF ( NOT ISBLANK ( _v1 ) && NOT ISBLANK ( _v0 ), _v1 - _v0 ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@d] ) ), [@d] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 06 Macro\KPI
+		lineageTag: 2bf770ee-72ea-443e-9289-ca65c65bc363
+
+	measure 'Indicator Value Display (KPI)' =
+			VAR _v = [Indicator Value (KPI)]
+			VAR _u = SELECTEDVALUE ( dim_indicator[indicator_unit] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( TRUE (),
+			            CONTAINSSTRING ( _u, "%" ), FORMAT ( _v, "0.0" ) & "%",
+			            _u = "USD per capita", "$" & FORMAT ( _v / 1000, "#,0.0" ) & " K",
+			            _u = "USD", FORMAT ( _v / 1e9, "$#,0.0;-$#,0.0" ) & " bn",
+			            _u = "Persons", FORMAT ( _v / 1e6, "#,0.0" ) & " M",
+			            FORMAT ( _v, "#,0.0" ) ) )
+		displayFolder: 06 Macro\KPI
+		lineageTag: fe186737-ffbc-4260-b720-2f1b6e1e7a76
+
+	measure 'Group Median Display (KPI)' =
+			VAR _v = [Group Median – Indicator (KPI)]
+			VAR _u = SELECTEDVALUE ( dim_indicator[indicator_unit] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( TRUE (),
+			            CONTAINSSTRING ( _u, "%" ), FORMAT ( _v, "0.0" ) & "%",
+			            _u = "USD per capita", "$" & FORMAT ( _v / 1000, "#,0.0" ) & " K",
+			            _u = "USD", FORMAT ( _v / 1e9, "$#,0.0;-$#,0.0" ) & " bn",
+			            _u = "Persons", FORMAT ( _v / 1e6, "#,0.0" ) & " M",
+			            FORMAT ( _v, "#,0.0" ) ) )
+		displayFolder: 06 Macro\KPI
+		lineageTag: 766c8f8d-04f8-48bd-9293-35102f49f3af
+
+	measure 'Trend Color' =
+			VAR _dir = SELECTEDVALUE ( dim_indicator[direction], 1 )
+			VAR _rate = [Indicator Is Rate] = 1
+			VAR _f = IF ( _rate, [Indicator Change since 2015 (Focus)], [CAGR (Focus)] )
+			VAR _g = IF ( _rate, [Indicator Change since 2015 (Group Median)], [CAGR (Group Median)] )
+			VAR _gap = _f - _g
+			RETURN IF ( ISBLANK ( _f ) || ISBLANK ( _g ) || _gap = 0, "#5B6576", IF ( _gap * _dir > 0, "#1E6B40", "#B42318" ) )
+		displayFolder: 10 Colors
+		lineageTag: 31889d5a-f3a5-4bf3-9bf7-6ed8e4ab5e39
+
+	measure 'Value vs Group Color' =
+			
+			VAR _dir = SELECTEDVALUE ( dim_indicator[direction], 1 )
+			VAR _gap = [Indicator Value (KPI)] - [Group Median – Indicator (KPI)]
+			RETURN IF ( ISBLANK ( _gap ) || _gap = 0, "#1B2330", IF ( _gap * _dir > 0, "#1E6B40", "#B42318" ) )
+		displayFolder: 10 Colors
+		lineageTag: 75038613-0347-40b7-b5b6-7501b7304a9c
+
+	measure 'Pillar Link Base' = MIN ( [Pillar Level Rank (Focus)], [Pillar Growth Rank (Focus)] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 4beb0871-d6ad-41b6-8894-ac2b8e3171d5
+
+	measure 'Pillar Link Length' = ABS ( [Pillar Growth Rank (Focus)] - [Pillar Level Rank (Focus)] )
+		formatString: 0
+		displayFolder: 06 Macro\Pillars
+		lineageTag: 94291bd4-7fb5-44b3-b16e-203485dc3ac9
+
+	measure 'HHI Exports' =
+			VAR _total = CALCULATE ( [Exports], REMOVEFILTERS ( dim_partner ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_year[year] ) && HASONEVALUE ( dim_country[entity_key] ),
+			        SUMX ( VALUES ( dim_partner[partner_key] ), DIVIDE ( CALCULATE ( [Exports] ), _total ) ^ 2 )
+			    )
+		formatString: 0.000
+		displayFolder: 04 Dependency
+		lineageTag: 603d352b-0112-433c-bfd5-2dd54569d45a
+
+	measure 'Top Export Partner' =
+			VAR _key = MAXX ( TOPN ( 1, VALUES ( dim_partner[partner_key] ), [Exports], DESC ), dim_partner[partner_key] )
+			RETURN IF ( HASONEVALUE ( dim_year[year] ), LOOKUPVALUE ( dim_partner[partner], dim_partner[partner_key], _key ) )
+		displayFolder: 04 Dependency
+		lineageTag: d81e982c-e8e1-4de2-b679-e643de9979e3
+
+	measure 'Top Export Partner Share' =
+			IF ( HASONEVALUE ( dim_year[year] ),
+			     MAXX ( VALUES ( dim_partner[partner_key] ), [Export Partner Share] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency
+		lineageTag: c5611c0f-8e94-4e31-a7d7-9f1a1e5a36b3
+
+	measure 'Selected Flow' = SELECTEDVALUE ( Flow_Selector[flow], "Imports" )
+		displayFolder: 04 Dependency\Flow
+		lineageTag: 4da8f164-d9bd-4e9c-945b-1376cedeea13
+
+	measure 'HHI (Flow)' = IF ( [Selected Flow] = "Exports", [HHI Exports], [HHI Imports] )
+		formatString: 0.000
+		displayFolder: 04 Dependency\Flow
+		lineageTag: 8be993d6-0345-4877-bec3-23faf6542f28
+
+	measure 'Top Partner (Flow)' = IF ( [Selected Flow] = "Exports", [Top Export Partner], [Top Import Partner] )
+		displayFolder: 04 Dependency\Flow
+		lineageTag: c5c70738-bd0e-48b0-94cf-6bf34c0d53d8
+
+	measure 'Top Partner Share (Flow)' = IF ( [Selected Flow] = "Exports", [Top Export Partner Share], [Top Import Partner Share] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\Flow
+		lineageTag: bbe4873c-66a0-46e9-9be0-ed3a725bbf23
+
+	measure 'Partner Share (Flow)' = IF ( [Selected Flow] = "Exports", [Export Partner Share], [Import Partner Share] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\Flow
+		lineageTag: d5d04136-048e-4a04-9afd-d9c1f6da8ba1
+
+	measure 'HHI (Flow KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [HHI (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.000
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 533d89f0-7953-438b-ad7d-d23d759a4e34
+
+	measure 'HHI (Flow Benchmark KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [HHI (Flow)], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.000
+		displayFolder: 04 Dependency\KPI
+		lineageTag: b79bb056-f6fd-4384-9ec4-dced8d044878
+
+	measure 'Top Partner Share (Flow KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Top Partner Share (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 4598c96e-715a-4b2c-abef-8ff251e46e50
+
+	measure 'Top Partner Share (Flow Benchmark KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Top Partner Share (Flow)], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 2dab4949-2a34-4410-8fef-ffa1b7376021
+
+	measure 'Top Partner (Flow KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Top Partner (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		displayFolder: 04 Dependency\KPI
+		lineageTag: a4ea8459-4a48-47c7-9ef5-490df3187e53
+
+	measure 'Top Partner (Flow Benchmark KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Top Partner (Flow)], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 96ae374c-abdb-4bc9-a815-aae89771f7a3
+
+	measure 'Partner Share (Flow KPI)' =
+			VAR _y = [Selected Year]
+			RETURN CALCULATE ( [Partner Share (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: f2aedd1d-c1c3-4f2f-8b2a-0bdebe6478e0
+
+	measure 'Partner Share Change vs 2015 (Flow KPI)' = ( [Partner Share (Flow KPI)] - CALCULATE ( [Partner Share (Flow)], TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ), REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 ) ) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: 04 Dependency\KPI
+		lineageTag: e892e5d6-ea4f-4278-be60-bd121a3e6e8d
+
+	measure 'Key Message' =
+			
+			VAR _rank = [Combined Score Rank (Focus)]
+			VAR _n = [Countries Scored]
+			VAR _pos = SWITCH ( TRUE (),
+			    ISBLANK ( _rank ), "A trading economy",
+			    _rank <= 5, "A top-5 trading power",
+			    _rank <= 10, "A top-10 trading power",
+			    _rank <= 30, "A leading trader",
+			    _rank <= _n / 2, "A mid-ranked trader",
+			    "A lower-ranked trader" )
+			VAR _bal = SWITCH ( TRUE (), ISBLANK ( [Coverage Ratio (KPI)] ), "", [Coverage Ratio (KPI)] < 1, " with a trade deficit", " with a trade surplus" )
+			VAR _dep = SWITCH ( TRUE (), ISBLANK ( [Critical Partners (KPI)] ), "", [Critical Partners (KPI)] > 0, ", a critical partner dependency", ", moderate dependencies" )
+			VAR _f = TREATAS ( { [Focus Country Key] }, dim_country[entity_key] )
+			VAR _gr = { CALCULATE ( [Health Growth Rank], _f ), CALCULATE ( [Performance Growth Rank], _f ), CALCULATE ( [Competitiveness Growth Rank], _f ) }
+			VAR _best = MINX ( _gr, [Value] )
+			VAR _worst = MAXX ( _gr, [Value] )
+			VAR _m = [Pillar Countries]
+			VAR _grow = SWITCH ( TRUE (),
+			    ISBLANK ( _best ), "",
+			    _best > _m * 2 / 3, " and weak growth",
+			    _worst < _m / 3, " and strong growth",
+			    " and average growth" )
+			RETURN _pos & _bal & _dep & _grow
+		displayFolder: 11 Synthesis
+		lineageTag: ac4c5a9b-8fe7-4bdd-8f69-521881f809cb
+
+	measure 'Comparison Group Label' =
+			
+			VAR _focus = [Focus Country Key]
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _custom = ISFILTERED ( Comparison_Country )
+			VAR _customNames =
+			    CONCATENATEX (
+			        FILTER ( VALUES ( Comparison_Country ), Comparison_Country[entity_key] <> _focus ),
+			        Comparison_Country[country], ", ", Comparison_Country[country], ASC )
+			VAR _defaultNames =
+			    CONCATENATEX (
+			        FILTER ( ALL ( Comparison_Country ), Comparison_Country[entity_key] IN _default ),
+			        Comparison_Country[country], ", ", Comparison_Country[country], ASC )
+			RETURN IF ( _custom, "Custom group: " & _customNames, "Comparison group: " & _defaultNames )
+		displayFolder: 00 Selection
+		lineageTag: cc40357f-79c8-4106-9e7e-26a0a08a325a
+
+	measure 'Matrix Subtitle' = "Medians 2015–2024 · pillar ranks out of 209 countries · " & [Comparison Group Label]
+		displayFolder: 09 Labels
+		lineageTag: 9d6f47d7-5411-4dd3-a8bc-65480c4c2393
+
+	measure 'Indicator Value (Benchmark)' = CALCULATE ( [Indicator Value], TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		formatString: #,0.0
+		displayFolder: 06 Macro\Benchmarks
+		lineageTag: 0059ebec-d4d8-4253-a654-1f5763149df6
+
+	measure 'Benchmark Display (KPI)' =
+			VAR _y = [Selected Year]
+			VAR _v = CALCULATE ( [Indicator Value (Benchmark)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+			VAR _u = SELECTEDVALUE ( dim_indicator[indicator_unit] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( TRUE (),
+			            CONTAINSSTRING ( _u, "%" ), FORMAT ( _v, "0.0" ) & "%",
+			            _u = "USD per capita", "$" & FORMAT ( _v / 1000, "#,0.0" ) & " K",
+			            _u = "USD", FORMAT ( _v / 1e9, "$#,0.0;-$#,0.0" ) & " bn",
+			            _u = "Persons", FORMAT ( _v / 1e6, "#,0.0" ) & " M",
+			            FORMAT ( _v, "#,0.0" ) ) )
+		displayFolder: 06 Macro\KPI
+		lineageTag: bc161cd6-12a5-436c-ae81-176186be863b
+
+	measure 'Indicators Table Subtitle' = "Value " & [Selected Year] & " · " & [Focus Country Name] & " vs " & [Benchmark Country Name] & " and group median · green / red = better / worse than the group median"
+		displayFolder: 09 Labels
+		lineageTag: bef5eaaa-53f2-4e2a-accc-b0e0a833e29e
+
+	measure 'Bilateral Score (Group Median)' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals = ADDCOLUMNS ( _group, "@v", VAR _k = Comparison_Country[entity_key] RETURN CALCULATE ( AVERAGE ( fact_risk_annual[score_global] ), REMOVEFILTERS ( dim_country ), dim_country[entity_key] = _k ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@v] ) ), [@v] )
+		formatString: 0.000
+		displayFolder: 05 Bilateral Profile
+		lineageTag: 37cc685e-912c-4810-8729-52013c832529
+
+	measure 'F5 KPI' =
+			VAR _v = [Exposure Share (KPI)]
+			RETURN IF ( ISBLANK ( _v ), "–", FORMAT ( _v, "0.0%" ) )
+		displayFolder: 11 Synthesis
+		lineageTag: 98dee140-a833-4bb4-a6ea-ff12e2196bb6
+
+	measure 'F5 KPI Label' = [Exposure Label]
+		displayFolder: 11 Synthesis
+		lineageTag: 9e1c0035-e0af-46f3-97ae-e60bb4eac1a8
+
+	measure 'F5 Text' =
+			VAR _c = [Critical Partners (KPI)]
+			RETURN [Exposure Note] & IF ( NOT ISBLANK ( _c ), " · " & _c & " critical partner(s) (≥ 15% of total trade)" )
+		displayFolder: 11 Synthesis
+		lineageTag: af938a14-4e98-48c6-b215-d2c15adb7834
+
+	measure 'Glance Value' =
+			VAR _y = [Selected Year]
+			RETURN
+			    SWITCH ( SELECTEDVALUE ( Glance_Metric[metric] ),
+			        "Combined score rank", [Combined Score Rank],
+			        "Coverage ratio", CALCULATE ( [Coverage Ratio], REMOVEFILTERS ( dim_year ), dim_year[year] = _y ),
+			        "Import concentration (HHI)", CALCULATE ( [HHI Imports], REMOVEFILTERS ( dim_year ), dim_year[year] = _y ),
+			        "Top supplier share", CALCULATE ( [Top Import Partner Share], REMOVEFILTERS ( dim_year ), dim_year[year] = _y ),
+			        "Average growth rank (3 pillars)", DIVIDE ( [Health Growth Rank] + [Performance Growth Rank] + [Competitiveness Growth Rank], 3 ) )
+		displayFolder: 11 Synthesis
+		lineageTag: 5dd1614c-dc36-4187-bdd9-1d09495fa009
+
+	measure 'Glance Focus Value' = CALCULATE ( [Glance Value], REMOVEFILTERS ( dim_country ), TREATAS ( { [Focus Country Key] }, dim_country[entity_key] ) )
+		displayFolder: 11 Synthesis
+		lineageTag: feb77bf4-07da-4b78-b29d-59e5e3b5ce41
+
+	measure 'Glance Benchmark Value' = CALCULATE ( [Glance Value], REMOVEFILTERS ( dim_country ), TREATAS ( { [Benchmark Country Key] }, dim_country[entity_key] ) )
+		displayFolder: 11 Synthesis
+		lineageTag: 3afc65c9-54ae-4922-a2bb-a68cc224767b
+
+	measure 'Glance Group Median Value' =
+			VAR _focus = [Focus Country Key]
+			VAR _hasSelection = ISFILTERED ( Comparison_Country )
+			VAR _selection = VALUES ( Comparison_Country[entity_key] )
+			VAR _default = CALCULATETABLE ( VALUES ( comparison_group[member_key] ), comparison_group[focus_key] = _focus )
+			VAR _group =
+			    FILTER (
+			        ALL ( Comparison_Country[entity_key], Comparison_Country[default_group] ),
+			        Comparison_Country[entity_key] <> _focus
+			            && IF ( _hasSelection, Comparison_Country[entity_key] IN _selection, Comparison_Country[entity_key] IN _default )
+			    )
+			VAR _vals = ADDCOLUMNS ( _group, "@v", VAR _k = Comparison_Country[entity_key] RETURN CALCULATE ( [Glance Value], REMOVEFILTERS ( dim_country ), dim_country[entity_key] = _k ) )
+			RETURN MEDIANX ( FILTER ( _vals, NOT ISBLANK ( [@v] ) ), [@v] )
+		displayFolder: 11 Synthesis
+		lineageTag: 13d07860-153d-4fcd-9a0e-55ce2c3de1ce
+
+	measure 'Glance Focus' =
+			VAR _v = [Glance Focus Value]
+			VAR _m = SELECTEDVALUE ( Glance_Metric[metric] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( _m,
+			            "Coverage ratio", FORMAT ( _v, "0%" ),
+			            "Import concentration (HHI)", FORMAT ( _v, "0.000" ),
+			            "Top supplier share", FORMAT ( _v, "0.0%" ),
+			            "#" & FORMAT ( _v, "0" ) ) )
+		displayFolder: 11 Synthesis
+		lineageTag: e2818e8b-e326-451e-a984-3cb7d3c55e95
+
+	measure 'Glance Benchmark' =
+			VAR _v = [Glance Benchmark Value]
+			VAR _m = SELECTEDVALUE ( Glance_Metric[metric] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( _m,
+			            "Coverage ratio", FORMAT ( _v, "0%" ),
+			            "Import concentration (HHI)", FORMAT ( _v, "0.000" ),
+			            "Top supplier share", FORMAT ( _v, "0.0%" ),
+			            "#" & FORMAT ( _v, "0" ) ) )
+		displayFolder: 11 Synthesis
+		lineageTag: 0b829d92-a18f-400d-9e9d-31fe74ddd6ad
+
+	measure 'Glance Group Median' =
+			VAR _v = [Glance Group Median Value]
+			VAR _m = SELECTEDVALUE ( Glance_Metric[metric] )
+			RETURN
+			    IF ( NOT ISBLANK ( _v ),
+			        SWITCH ( _m,
+			            "Coverage ratio", FORMAT ( _v, "0%" ),
+			            "Import concentration (HHI)", FORMAT ( _v, "0.000" ),
+			            "Top supplier share", FORMAT ( _v, "0.0%" ),
+			            "#" & FORMAT ( _v, "0" ) ) )
+		displayFolder: 11 Synthesis
+		lineageTag: 501686bb-fe72-481e-8b27-aaa2d5708796
+
+	measure 'Glance Focus Color' =
+			VAR _dir = IF ( SELECTEDVALUE ( Glance_Metric[metric] ) = "Coverage ratio", 1, -1 )
+			VAR _gap = ( [Glance Focus Value] - [Glance Group Median Value] ) * _dir
+			RETURN IF ( ISBLANK ( [Glance Focus Value] ) || ISBLANK ( [Glance Group Median Value] ) || _gap = 0, "#1B2330", IF ( _gap > 0, "#1E6B40", "#B42318" ) )
+		displayFolder: 10 Colors
+		lineageTag: 66d23bec-0ac9-42f6-a887-3769128bd4cf
+
+	measure 'Glance Title' = [Focus Country Name] & " vs " & [Benchmark Country Name] & " and comparison group"
+		displayFolder: 09 Labels
+		lineageTag: 2e155a33-f288-439c-8515-4d988e2466c4
+
+	measure 'Glance Subtitle' = "Values " & [Selected Year] & " (ranks: 2015–2024) · group = median of the comparison group · green / red = better / worse than the median"
+		displayFolder: 09 Labels
+		lineageTag: 2c1db1fb-1deb-48f6-9b69-95a7daf33eae
+
+	measure 'Exposure Partner (KPI)' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( dim_partner[partner_key], dim_partner[partner] ), NOT ISBLANK ( [Dependency (Focus)] ) && NOT ISBLANK ( [Reverse Dependency (Focus)] ) ),
+			        "@gap", [Dependency (Focus)] - [Reverse Dependency (Focus)]
+			    )
+			RETURN MAXX ( TOPN ( 1, _t, [@gap], DESC ), dim_partner[partner] )
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 6f8385d4-2e80-4ec1-8099-b9c31cc9f62d
+
+	measure 'Unbalanced Partner (KPI)' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( dim_partner[partner_key], dim_partner[partner] ), [Dependency (Focus)] >= 0.02 ),
+			        "@r", DIVIDE ( [Dependency (Focus)], [Reverse Dependency (Focus)] )
+			    )
+			RETURN MAXX ( TOPN ( 1, _t, [@r], DESC ), dim_partner[partner] )
+		displayFolder: 04 Dependency\KPI
+		lineageTag: e656b7dc-9d6e-4bb6-b1b5-81324d3410c2
+
+	measure 'Exposure Share (KPI)' =
+			VAR _p = [Exposure Partner (KPI)]
+			RETURN IF ( NOT ISBLANK ( _p ), CALCULATE ( [Dependency (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p ) )
+		formatString: 0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: be58b66f-36f9-4868-9657-79de7124488d
+
+	measure 'Exposure Reverse Share (KPI)' =
+			VAR _p = [Exposure Partner (KPI)]
+			RETURN IF ( NOT ISBLANK ( _p ), CALCULATE ( [Reverse Dependency (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p ) )
+		formatString: 0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: a99fe0f3-575d-4e8e-a86e-3b46426e2d90
+
+	measure 'Unbalanced Share (KPI)' =
+			VAR _p = [Unbalanced Partner (KPI)]
+			RETURN IF ( NOT ISBLANK ( _p ), CALCULATE ( [Dependency (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p ) )
+		formatString: 0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 23f22ff0-1c19-4a7b-b891-4d111e32c4be
+
+	measure 'Unbalanced Reverse Share (KPI)' =
+			VAR _p = [Unbalanced Partner (KPI)]
+			RETURN IF ( NOT ISBLANK ( _p ), CALCULATE ( [Reverse Dependency (Focus)], REMOVEFILTERS ( dim_partner ), dim_partner[partner] = _p ) )
+		formatString: 0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 20f1d9b7-2dcb-4af1-9d60-3123001583b1
+
+	measure 'Exposure Gap (KPI)' = [Exposure Share (KPI)] - [Exposure Reverse Share (KPI)]
+		formatString: 0.0%
+		displayFolder: 04 Dependency\KPI
+		lineageTag: 2d02d68a-c416-4d9c-839b-1714b09ed63b
+
+	measure 'Unbalanced Ratio (KPI)' = DIVIDE ( [Unbalanced Share (KPI)], [Unbalanced Reverse Share (KPI)] )
+		formatString: 0.0
+		displayFolder: 04 Dependency\KPI
+		lineageTag: b77ab1c3-8cf9-4d11-9ea8-2a4e139ef644
+
+	measure 'Exposure Label' =
+			VAR _p = [Exposure Partner (KPI)]
+			VAR _f = [Focus Country Name]
+			RETURN
+			    IF ( NOT ISBLANK ( _p ),
+			        _p & IF ( RIGHT ( _p, 1 ) = "s", "'", "'s" ) & " share of " & _f & IF ( RIGHT ( _f, 1 ) = "s", "'", "'s" ) & " total trade · " & _f & " = "
+			            & FORMAT ( [Exposure Reverse Share (KPI)], "0.0%" ) & " of theirs ("
+			            & FORMAT ( [Exposure Gap (KPI)] * 100, "+0;-0" ) & " pts)" )
+		displayFolder: 09 Labels
+		lineageTag: aaad3d97-a9b0-4480-b0ef-efbf723c82cc
+
+	measure 'Exposure Note' =
+			VAR _e = [Exposure Partner (KPI)]
+			VAR _u = [Unbalanced Partner (KPI)]
+			VAR _x = "×" & FORMAT ( [Unbalanced Ratio (KPI)], "0.0" )
+			RETURN
+			    SWITCH ( TRUE (),
+			        ISBLANK ( _e ), "No bilateral data for " & [Selected Year],
+			        ISBLANK ( _u ) || _u = _e, "Largest gap in points · also the most unbalanced relation (" & _x & ")",
+			        "Largest gap in points · most unbalanced: " & _u & " " & FORMAT ( [Unbalanced Share (KPI)], "0.0%" )
+			            & " vs " & FORMAT ( [Unbalanced Reverse Share (KPI)], "0.0%" ) & " (" & _x & ")" )
+		displayFolder: 09 Labels
+		lineageTag: b913d545-1f26-4ae5-b6ab-08f372a01253
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source, {"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

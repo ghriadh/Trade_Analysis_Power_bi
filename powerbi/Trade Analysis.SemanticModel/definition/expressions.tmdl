@@ -1,0 +1,7 @@
+expression DataFolder = "C:\powerbi_csv\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6506d057-7ba9-4a85-9a16-1baf28e623cd
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

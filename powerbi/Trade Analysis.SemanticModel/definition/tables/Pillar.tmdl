@@ -1,0 +1,25 @@
+table Pillar
+	lineageTag: faa30cda-4ca0-4e46-b68f-72a5d35a0064
+
+	column pillar
+		lineageTag: 5eee4b72-70d7-4e61-afdb-1b16454c24c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [pillar]
+		sortByColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		formatString: 0
+		lineageTag: af3361e6-1dfb-4276-8eb2-d0f624d0a470
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pillar = calculated
+		mode: import
+		source = DATATABLE ( "pillar", STRING, "order", INTEGER, { { "Economic Health", 1 }, { "Performance", 2 }, { "Competitiveness", 3 } } )
+

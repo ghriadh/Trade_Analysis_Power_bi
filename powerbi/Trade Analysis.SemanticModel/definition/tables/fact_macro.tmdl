@@ -1,0 +1,52 @@
+table fact_macro
+	lineageTag: c9da6546-0f28-4218-940d-de3b63d5c771
+
+	column entity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 84158137-06c9-4db9-8558-d8a04afbda95
+		summarizeBy: none
+		sourceColumn: entity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a9824f34-a4cf-46ad-929b-fdbfc2669572
+		summarizeBy: none
+		sourceColumn: indicator_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 29814ae2-9efc-4850-9380-8b0caa78d55f
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 8b9cfdce-ff8c-4ef2-9c71-33df4aa6c932
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_macro = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_macro.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"entity_key", Int64.Type}, {"indicator_key", Int64.Type}, {"year", Int64.Type}, {"value", type number}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

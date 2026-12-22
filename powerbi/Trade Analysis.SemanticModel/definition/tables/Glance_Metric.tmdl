@@ -1,0 +1,25 @@
+table Glance_Metric
+	lineageTag: 70efb178-7e40-4ea3-a902-1320bf0593ae
+
+	column metric
+		lineageTag: d6c5df09-acc8-42b3-965c-7897a3e4a4ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [metric]
+		sortByColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		formatString: 0
+		lineageTag: 9dc2578f-5c29-4823-ab69-3b58ee9e7f1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Glance_Metric = calculated
+		mode: import
+		source = DATATABLE ( "metric", STRING, "order", INTEGER, { { "Combined score rank", 1 }, { "Coverage ratio", 2 }, { "Import concentration (HHI)", 3 }, { "Top supplier share", 4 }, { "Average growth rank (3 pillars)", 5 } } )
+

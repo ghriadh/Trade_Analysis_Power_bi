@@ -1,0 +1,105 @@
+{
+  "name": "France commerce mondial",
+  "dataColors": [
+    "#E8590C",
+    "#2E6DB4",
+    "#9AA6B5",
+    "#1F3A5F",
+    "#1E6B40",
+    "#B42318",
+    "#F4B183",
+    "#8CC7A1",
+    "#5B6576",
+    "#C9D1DC"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2330",
+  "tableAccent": "#1F3A5F",
+  "good": "#1E6B40",
+  "neutral": "#9AA6B5",
+  "bad": "#B42318",
+  "maximum": "#B42318",
+  "center": "#FFFFFF",
+  "minimum": "#1E6B40",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2330"
+    },
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2330"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2330"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#5B6576"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1E6ED"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#1B2330"
+              }
+            },
+            "fontSize": 11,
+            "alignment": "left"
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F6F9"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

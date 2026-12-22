@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "359e445bd9c7e7f0e9f9",
+  "position": {
+    "x": 1596,
+    "y": 96,
+    "z": 3000,
+    "height": 160,
+    "width": 297,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Unemployment Card",
+    "groupMode": "ScaleMode"
+  }
+}

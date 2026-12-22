@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c4d3299b453ecd0290b7",
+  "position": {
+    "x": 32,
+    "y": 96,
+    "z": 5000,
+    "height": 160,
+    "width": 297,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Export Card",
+    "groupMode": "ScaleMode"
+  }
+}

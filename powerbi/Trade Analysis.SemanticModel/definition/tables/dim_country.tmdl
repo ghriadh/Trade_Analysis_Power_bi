@@ -1,0 +1,270 @@
+table dim_country
+	lineageTag: bb62ffba-446e-4104-b995-3d26f4c3d743
+
+	column entity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 19d4a63d-55ef-4dab-a0a3-0b5bda7bb24b
+		summarizeBy: none
+		sourceColumn: entity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 62ed7e66-3afb-46c7-a1ce-6f926716edf3
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 176f3a50-c74b-4dfe-b55d-41e29259be5d
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column wb_country_name
+		dataType: string
+		lineageTag: 10f2722f-7303-43c0-8406-ab1424cc647b
+		summarizeBy: none
+		sourceColumn: wb_country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso3
+		dataType: string
+		lineageTag: 5eb2f1c0-033f-41e7-bfb3-db3f5bbaae53
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column comtrade_code
+		dataType: int64
+		formatString: 0
+		lineageTag: f8670790-99c3-49a7-a3a6-2e29279cd2f4
+		summarizeBy: sum
+		sourceColumn: comtrade_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column wb_code
+		dataType: int64
+		formatString: 0
+		lineageTag: ff212cc8-4586-4c26-9636-c35ebefbe455
+		summarizeBy: sum
+		sourceColumn: wb_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: 7c0c09d2-2833-40c8-b39d-4f881104c5f2
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_aggregate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9275fdf2-6f4c-421d-81b2-c5e15c6fed5e
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_group
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f7f6a651-4ac9-4cfa-aeb8-858f6ad73521
+		summarizeBy: none
+		sourceColumn: default_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column size_profile
+		dataType: string
+		lineageTag: dfb9da4b-7085-4e2f-bb71-94af62b72af5
+		summarizeBy: none
+		sourceColumn: size_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column balance_profile
+		dataType: string
+		lineageTag: d3ec9567-fe16-47f2-8b43-0f54e8b450b1
+		summarizeBy: none
+		sourceColumn: balance_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column growth_profile
+		dataType: string
+		lineageTag: f6430be8-ad72-428f-a3b4-e3f99a7ff94d
+		summarizeBy: none
+		sourceColumn: growth_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column stability_profile
+		dataType: string
+		lineageTag: 364d09bd-44db-4137-aa18-528163ea406e
+		summarizeBy: none
+		sourceColumn: stability_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column consistency_profile
+		dataType: string
+		lineageTag: d943a9d8-ed08-4be5-a8cf-30d9fbeb0b6c
+		summarizeBy: none
+		sourceColumn: consistency_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column structural_profile
+		dataType: string
+		lineageTag: e2fff06c-fa3e-4e10-878a-2b48d54e0f38
+		summarizeBy: none
+		sourceColumn: structural_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column static_quadrant
+		dataType: string
+		lineageTag: af6befd3-11c1-4cd7-ae3e-9a280e3bd9d3
+		summarizeBy: none
+		sourceColumn: static_quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column dynamic_quadrant
+		dataType: string
+		lineageTag: 7795c8a7-7d45-4c5e-93b0-2f738d5e9d4a
+		summarizeBy: none
+		sourceColumn: dynamic_quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column strategic_quadrant
+		dataType: string
+		lineageTag: 741e9de1-c52d-4e85-9d3c-cf35d5af4f76
+		summarizeBy: none
+		sourceColumn: strategic_quadrant
+
+		annotation SummarizationSetBy = Automatic
+
+	column trade_profile
+		dataType: string
+		lineageTag: 0ab785c4-7c6e-42f7-a26f-532ab8078e86
+		summarizeBy: none
+		sourceColumn: trade_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_profile
+		dataType: string
+		lineageTag: 340cb1bf-29e4-4dc2-b59e-8234977fe96e
+		summarizeBy: none
+		sourceColumn: meta_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column combined_profile
+		dataType: string
+		lineageTag: 96128d90-6f26-4aa1-adb0-752f7059eb1d
+		summarizeBy: none
+		sourceColumn: combined_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column strategic_quadrant_combined
+		dataType: string
+		lineageTag: 91808a8f-7ce5-4b9e-aa48-24ffde23e35a
+		summarizeBy: none
+		sourceColumn: strategic_quadrant_combined
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_full_periode
+		dataType: string
+		lineageTag: 96b80fbc-e213-4531-a2bd-f52646d221d8
+		summarizeBy: none
+		sourceColumn: profile_full_periode
+
+		annotation SummarizationSetBy = Automatic
+
+	column dominant_profile
+		dataType: string
+		lineageTag: b9e86bf2-2c67-45d6-aa9e-e8222d36cb7e
+		summarizeBy: none
+		sourceColumn: dominant_profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column stability_label
+		dataType: string
+		lineageTag: 2f4c614b-f4bb-4e96-a606-b2112448d6d1
+		summarizeBy: none
+		sourceColumn: stability_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_recent
+		dataType: string
+		lineageTag: be475aca-5e56-4a69-b50c-abfd8e97b52e
+		summarizeBy: none
+		sourceColumn: profile_recent
+
+		annotation SummarizationSetBy = Automatic
+
+	column drift
+		dataType: string
+		lineageTag: fa74bd8f-7104-4e38-8264-3ff03aefdbec
+		summarizeBy: none
+		sourceColumn: drift
+
+		annotation SummarizationSetBy = Automatic
+
+	column divergence_category
+		dataType: string
+		lineageTag: 5509aed2-3fe1-46af-868d-15928d8220d6
+		summarizeBy: none
+		sourceColumn: divergence_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_benchmark_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ca0e9b0-05c8-428a-aaf1-39d1a1241d1e
+		summarizeBy: none
+		sourceColumn: default_benchmark_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_rank_label =
+			VAR _s = LOOKUPVALUE ( country_scores[combined_score], country_scores[entity_key], dim_country[entity_key] )
+			VAR _r = IF ( NOT ISBLANK ( _s ), COUNTROWS ( FILTER ( country_scores, country_scores[combined_score] > _s ) ) + 1 )
+			RETURN IF ( ISBLANK ( _r ), dim_country[country], "#" & _r & "  " & dim_country[country] )
+		lineageTag: 6faeca1b-8c02-4b6e-89ca-c21d9717bf5f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"entity_key", Int64.Type}, {"country", type text}, {"country_name", type text}, {"wb_country_name", type text}, {"iso3", type text}, {"comtrade_code", Int64.Type}, {"wb_code", Int64.Type}, {"entity_type", type text}, {"is_aggregate", type logical}, {"default_group", type logical}, {"size_profile", type text}, {"balance_profile", type text}, {"growth_profile", type text}, {"stability_profile", type text}, {"consistency_profile", type text}, {"structural_profile", type text}, {"static_quadrant", type text}, {"dynamic_quadrant", type text}, {"strategic_quadrant", type text}, {"trade_profile", type text}, {"meta_profile", type text}, {"combined_profile", type text}, {"strategic_quadrant_combined", type text}, {"profile_full_periode", type text}, {"dominant_profile", type text}, {"stability_label", type text}, {"profile_recent", type text}, {"drift", type text}, {"divergence_category", type text}, {"default_benchmark_key", Int64.Type}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

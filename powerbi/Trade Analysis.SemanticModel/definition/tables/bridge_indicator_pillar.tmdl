@@ -1,0 +1,52 @@
+table bridge_indicator_pillar
+	lineageTag: 113d1e7f-58c0-4b02-b96b-8fd59215b87b
+
+	column pillar
+		dataType: string
+		lineageTag: 26d13df3-527f-4965-a75a-e664be4fad0b
+		summarizeBy: none
+		sourceColumn: pillar
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ed070c1f-0aab-4e89-b964-92d2818eb1b7
+		summarizeBy: none
+		sourceColumn: indicator_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight
+		dataType: double
+		lineageTag: 6eda97a3-77e5-443f-9590-625bfe2ac4c9
+		summarizeBy: sum
+		sourceColumn: weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weight_abs
+		dataType: double
+		lineageTag: 6b6186ed-5f1d-46f8-a8f0-5fef7b8fc78d
+		summarizeBy: sum
+		sourceColumn: weight_abs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition bridge_indicator_pillar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "bridge_indicator_pillar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"pillar", type text}, {"indicator_key", Int64.Type}, {"weight", type number}, {"weight_abs", type number}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

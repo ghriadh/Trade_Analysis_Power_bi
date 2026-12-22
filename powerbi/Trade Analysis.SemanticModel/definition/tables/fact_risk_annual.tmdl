@@ -1,0 +1,397 @@
+table fact_risk_annual
+	lineageTag: aeeed7e7-f3af-4d84-87be-832c7b5342d5
+
+	column top_partner_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a46539a2-4a89-4b31-bf46-0287bc22a641
+		summarizeBy: sum
+		sourceColumn: top_partner_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 51f7be62-e85d-4845-81f6-fe56f1fc855f
+		summarizeBy: none
+		sourceColumn: entity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b5a82d89-d6b0-4946-b7af-45421ccad200
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependency_top
+		dataType: double
+		lineageTag: 76cd473c-daba-4bef-8663-85bd87055377
+		summarizeBy: sum
+		sourceColumn: dependency_top
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dependency_top_norm
+		dataType: double
+		lineageTag: dd0390fc-264f-4f2d-9a1b-ec4610f16390
+		summarizeBy: sum
+		sourceColumn: dependency_top_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dependency_top_level
+		dataType: string
+		lineageTag: 85bb27b8-8cfb-4607-83a1-ad1665a18985
+		summarizeBy: none
+		sourceColumn: dependency_top_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependency_top_trend
+		dataType: string
+		lineageTag: 95ed84ac-af32-4951-b401-b3b81a687877
+		summarizeBy: none
+		sourceColumn: dependency_top_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_critical
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a12a27e-3b3d-49a7-b1ee-993f1c0db66c
+		summarizeBy: sum
+		sourceColumn: n_critical
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_critical_norm
+		dataType: double
+		lineageTag: c7d6f99c-7bed-4d6e-a0d7-9927bbe6d339
+		summarizeBy: sum
+		sourceColumn: n_critical_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column critical_share
+		dataType: double
+		lineageTag: 7d9f7a43-6043-4498-aeb5-b0412aa60e15
+		summarizeBy: sum
+		sourceColumn: critical_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column critical_share_norm
+		dataType: double
+		lineageTag: ab828d76-f041-4a06-84cb-6edafdb31763
+		summarizeBy: sum
+		sourceColumn: critical_share_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bdis
+		dataType: double
+		lineageTag: ed163845-353a-4000-9b9a-a65f6e4b69f9
+		summarizeBy: sum
+		sourceColumn: bdis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bdis_norm
+		dataType: double
+		lineageTag: 469a0072-6d94-4b3d-b896-06964a6e81fd
+		summarizeBy: sum
+		sourceColumn: bdis_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bdis_level
+		dataType: string
+		lineageTag: b8f1fdfe-f551-4e32-b8bd-054540a594cc
+		summarizeBy: none
+		sourceColumn: bdis_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhi_import
+		dataType: double
+		lineageTag: f201da1d-f2f2-4096-85c1-906c28db6cbb
+		summarizeBy: sum
+		sourceColumn: hhi_import
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hhi_import_norm
+		dataType: double
+		lineageTag: f40b148a-f490-4511-b88e-d09ece3acd54
+		summarizeBy: sum
+		sourceColumn: hhi_import_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hhi_import_level
+		dataType: string
+		lineageTag: dc5b6a1d-6a9f-4c9c-b65b-f85bf1ba57d2
+		summarizeBy: none
+		sourceColumn: hhi_import_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhi_import_trend
+		dataType: string
+		lineageTag: 9c3556bf-2ca2-46f5-801a-f9e21b7e596f
+		summarizeBy: none
+		sourceColumn: hhi_import_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta_hhi_import
+		dataType: double
+		lineageTag: 4bef01ab-1c13-4877-8e10-bc5a8614c354
+		summarizeBy: sum
+		sourceColumn: delta_hhi_import
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_partners_import
+		dataType: int64
+		formatString: 0
+		lineageTag: 93ab7bf4-be55-40e0-98cf-88777bd15431
+		summarizeBy: sum
+		sourceColumn: n_partners_import
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_import
+		dataType: double
+		lineageTag: 159aa211-65cb-453b-abb2-9c7d6611bd50
+		summarizeBy: sum
+		sourceColumn: score_import
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profile_score_import
+		dataType: string
+		lineageTag: b68e5e7e-c2d7-4422-ba62-1828a76dd2e6
+		summarizeBy: none
+		sourceColumn: profile_score_import
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_logic_import
+		dataType: string
+		lineageTag: dc0ba117-07f5-4200-9a5e-6a55cd294ece
+		summarizeBy: none
+		sourceColumn: profile_logic_import
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_import
+		dataType: double
+		lineageTag: 50b0acd6-84fe-461d-a176-fff2b49b0ff8
+		summarizeBy: sum
+		sourceColumn: value_import
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hhi_export
+		dataType: double
+		lineageTag: 27647f23-06d5-48c9-8e01-44ca9c48df36
+		summarizeBy: sum
+		sourceColumn: hhi_export
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hhi_export_norm
+		dataType: double
+		lineageTag: 3ac65981-8ca9-4d97-bf8b-ce134ef7f0a5
+		summarizeBy: sum
+		sourceColumn: hhi_export_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hhi_export_level
+		dataType: string
+		lineageTag: 2295fcfc-17f3-43ae-8dc7-b416b0eb3405
+		summarizeBy: none
+		sourceColumn: hhi_export_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column hhi_export_trend
+		dataType: string
+		lineageTag: ebf7c3da-4f84-4b10-b3e2-ebd54199ae4c
+		summarizeBy: none
+		sourceColumn: hhi_export_trend
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta_hhi_export
+		dataType: double
+		lineageTag: 203081ca-a648-4405-afd9-8d278474ed7c
+		summarizeBy: sum
+		sourceColumn: delta_hhi_export
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_partners_export
+		dataType: int64
+		formatString: 0
+		lineageTag: e95777aa-ab8e-43b6-9ade-774be8f2732c
+		summarizeBy: sum
+		sourceColumn: n_partners_export
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_export
+		dataType: double
+		lineageTag: 7f0c6635-a02d-44b2-b709-01a0498a8137
+		summarizeBy: sum
+		sourceColumn: score_export
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profile_score_export
+		dataType: string
+		lineageTag: 5d579f83-da30-4870-9777-ab13a213abba
+		summarizeBy: none
+		sourceColumn: profile_score_export
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_logic_export
+		dataType: string
+		lineageTag: 679271e0-46e8-4b41-b878-2f1e7d27fc43
+		summarizeBy: none
+		sourceColumn: profile_logic_export
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_export
+		dataType: double
+		lineageTag: e44bca33-d3fb-4ade-9d3f-0a5b66f97b15
+		summarizeBy: sum
+		sourceColumn: value_export
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_trade
+		dataType: double
+		lineageTag: 9e729538-ce9a-43aa-8669-cc66be33084e
+		summarizeBy: sum
+		sourceColumn: total_trade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_global
+		dataType: double
+		lineageTag: cce4c0e9-2d53-474d-82a0-95f0d4d0d8ec
+		summarizeBy: sum
+		sourceColumn: score_global
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profile_score_global
+		dataType: string
+		lineageTag: f2813a88-b713-4c1f-900b-04e631e6e4bd
+		summarizeBy: none
+		sourceColumn: profile_score_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column profile_logic_global
+		dataType: string
+		lineageTag: 3baf9aea-162d-4862-bba8-e0c02c400f81
+		summarizeBy: none
+		sourceColumn: profile_logic_global
+
+		annotation SummarizationSetBy = Automatic
+
+	column convergence
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9500db5-4c4f-4efc-9793-20fec3a154b9
+		summarizeBy: none
+		sourceColumn: convergence
+
+		annotation SummarizationSetBy = Automatic
+
+	column divergence_level
+		dataType: int64
+		formatString: 0
+		lineageTag: ffc09273-1248-4821-9f90-e033939f7e6a
+		summarizeBy: sum
+		sourceColumn: divergence_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column convergence_type
+		dataType: string
+		lineageTag: 15c90eec-ab10-445f-b6fa-1b494cadd2b4
+		summarizeBy: none
+		sourceColumn: convergence_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnostic_note
+		dataType: string
+		lineageTag: dbda6654-9a14-4ad9-b3d3-fb69dbcf2b16
+		summarizeBy: none
+		sourceColumn: diagnostic_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_risk_annual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_risk_annual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"top_partner_key", Int64.Type}, {"entity_key", Int64.Type}, {"year", Int64.Type}, {"dependency_top", type number}, {"dependency_top_norm", type number}, {"dependency_top_level", type text}, {"dependency_top_trend", type text}, {"n_critical", Int64.Type}, {"n_critical_norm", type number}, {"critical_share", type number}, {"critical_share_norm", type number}, {"bdis", type number}, {"bdis_norm", type number}, {"bdis_level", type text}, {"hhi_import", type number}, {"hhi_import_norm", type number}, {"hhi_import_level", type text}, {"hhi_import_trend", type text}, {"delta_hhi_import", type number}, {"n_partners_import", Int64.Type}, {"score_import", type number}, {"profile_score_import", type text}, {"profile_logic_import", type text}, {"value_import", type number}, {"hhi_export", type number}, {"hhi_export_norm", type number}, {"hhi_export_level", type text}, {"hhi_export_trend", type text}, {"delta_hhi_export", type number}, {"n_partners_export", Int64.Type}, {"score_export", type number}, {"profile_score_export", type text}, {"profile_logic_export", type text}, {"value_export", type number}, {"total_trade", type number}, {"score_global", type number}, {"profile_score_global", type text}, {"profile_logic_global", type text}, {"convergence", type logical}, {"divergence_level", Int64.Type}, {"convergence_type", type text}, {"diagnostic_note", type text}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

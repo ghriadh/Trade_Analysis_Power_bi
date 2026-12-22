@@ -1,0 +1,40 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fact_bilateral_dependency","fact_macro_dynamics","country_scores","fact_trade","fact_macro","fact_risk_annual","dim_year","dim_flow","dim_indicator","dim_partner","dim_country","bridge_indicator_pillar","_Measures","DataFolder","comparison_group"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_bilateral_dependency
+ref table fact_macro_dynamics
+ref table country_scores
+ref table fact_trade
+ref table fact_macro
+ref table fact_risk_annual
+ref table dim_year
+ref table dim_flow
+ref table dim_indicator
+ref table dim_partner
+ref table dim_country
+ref table bridge_indicator_pillar
+ref table Focus_Country
+ref table Comparison_Country
+ref table Benchmark_Country
+ref table comparison_group
+ref table Glance_Metric
+ref table _Measures
+ref table Pillar
+ref table Flow_Selector
+ref table Structural_Dimension
+ref table Country_Role
+
+ref cultureInfo en-US
+

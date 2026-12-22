@@ -1,0 +1,25 @@
+table Flow_Selector
+	lineageTag: cabad224-e35b-4e43-bf44-6f9123764801
+
+	column flow
+		lineageTag: 38ad3ad9-a03a-472d-b79e-c7c86e49ca18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [flow]
+		sortByColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		formatString: 0
+		lineageTag: bb5b0b15-e495-4539-a2fa-928e182f163a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Flow_Selector = calculated
+		mode: import
+		source = DATATABLE ( "flow", STRING, "order", INTEGER, { { "Imports", 1 }, { "Exports", 2 } } )
+

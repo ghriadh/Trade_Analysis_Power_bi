@@ -1,0 +1,61 @@
+table fact_trade
+	lineageTag: 2cc5f1d1-d138-4f34-bae3-c751274c33ef
+
+	column reporter_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c14ffcf-f4f9-488f-9209-cd19d761587f
+		summarizeBy: none
+		sourceColumn: reporter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 870ba313-0f49-41cd-82de-ade1cdac971e
+		summarizeBy: none
+		sourceColumn: partner_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column flow_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 39ab1128-b34e-4601-8676-04b416831595
+		summarizeBy: none
+		sourceColumn: flow_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d5e4242b-4eab-47a6-bdb2-1e296a98cb0b
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_usd
+		dataType: double
+		lineageTag: 36bc6b9a-8c06-4e44-8fa3-546a6a9d55dc
+		summarizeBy: sum
+		sourceColumn: value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_trade = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_trade.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"reporter_key", Int64.Type}, {"partner_key", Int64.Type}, {"flow_key", Int64.Type}, {"year", Int64.Type}, {"value_usd", type number}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

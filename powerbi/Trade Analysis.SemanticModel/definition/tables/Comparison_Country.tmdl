@@ -1,0 +1,35 @@
+table Comparison_Country
+	lineageTag: 3f17b723-4f7e-4884-b449-da4315e9995b
+
+	column entity_key
+		formatString: 0
+		lineageTag: 4cd4d54b-5f27-4f4e-afe7-7c32810a5e99
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [entity_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		lineageTag: 46bd4f19-de5f-4fc2-a385-e69e63fa3e13
+		isNameInferred
+		sourceColumn: [country]
+
+	column default_group
+		lineageTag: 871abf28-1e3b-41f5-be4e-2956fe2b1eca
+		isNameInferred
+		sourceColumn: [default_group]
+
+	partition Comparison_Country = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    FILTER ( dim_country, NOT dim_country[is_aggregate] ),
+				    "entity_key", dim_country[entity_key],
+				    "country", dim_country[country],
+				    "default_group", dim_country[default_group]
+				)
+
+	annotation PBI_Id = 2ace8b1c179d483bbc9fc9b63562596f
+

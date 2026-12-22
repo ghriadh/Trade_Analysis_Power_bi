@@ -1,0 +1,70 @@
+relationship f29843e1-3719-64b0-8de0-3542b1816c78
+	fromColumn: fact_trade.reporter_key
+	toColumn: dim_country.entity_key
+
+relationship 1a5dc9e1-7d38-40f7-0fd9-9ef2f9d9c270
+	fromColumn: fact_trade.flow_key
+	toColumn: dim_flow.flow_key
+
+relationship e309dec3-d74f-5716-59a6-835df053aca0
+	fromColumn: fact_risk_annual.year
+	toColumn: dim_year.year
+
+relationship 9e898113-c4e0-a411-4a27-5b5c7d3e7266
+	fromColumn: fact_macro.year
+	toColumn: dim_year.year
+
+relationship 07c1c800-24e5-1c3e-61e6-bb2dbaff4748
+	fromColumn: fact_trade.year
+	toColumn: dim_year.year
+
+relationship e2c3a918-b278-0345-8a71-06046b2f7c37
+	fromColumn: fact_bilateral_dependency.year
+	toColumn: dim_year.year
+
+relationship cbdac02b-78d0-5e19-ffbe-9f13fc595eaf
+	fromColumn: fact_macro.entity_key
+	toColumn: dim_country.entity_key
+
+relationship 0cbbfb4b-d05a-84fb-8c10-51da1f793627
+	fromColumn: fact_risk_annual.entity_key
+	toColumn: dim_country.entity_key
+
+relationship 2ea3ea63-7bab-99b0-4c1e-016c1dafb28c
+	fromColumn: fact_bilateral_dependency.entity_key
+	toColumn: dim_country.entity_key
+
+relationship f5c4c9b0-3d96-292b-4856-825f1846a3bb
+	fromColumn: fact_macro_dynamics.entity_key
+	toColumn: dim_country.entity_key
+
+relationship a47ab999-ad5a-fc15-dba9-12131b09f74a
+	fromColumn: fact_macro.indicator_key
+	toColumn: dim_indicator.indicator_key
+
+relationship 3e3b8788-c1ae-bf4a-1379-33d8d7910e5c
+	fromColumn: fact_macro_dynamics.indicator_key
+	toColumn: dim_indicator.indicator_key
+
+relationship 63ef9cfa-a64c-db07-b77e-045230833cfb
+	fromColumn: bridge_indicator_pillar.indicator_key
+	toColumn: dim_indicator.indicator_key
+
+relationship 26be0b0c-60ce-7144-66e5-5d1524675715
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: country_scores.entity_key
+	toColumn: dim_country.entity_key
+
+relationship 86ccadf0-7896-a8c2-7e1a-41199bd3151d
+	fromColumn: fact_bilateral_dependency.partner_key
+	toColumn: dim_partner.partner_key
+
+relationship 3f4db2fd-da85-54b6-4611-d35aa1cbbc8d
+	fromColumn: fact_trade.partner_key
+	toColumn: dim_partner.partner_key
+
+relationship 9ea717cc-281e-9861-cb8f-2d177cf4d760
+	fromColumn: bridge_indicator_pillar.pillar
+	toColumn: Pillar.pillar
+

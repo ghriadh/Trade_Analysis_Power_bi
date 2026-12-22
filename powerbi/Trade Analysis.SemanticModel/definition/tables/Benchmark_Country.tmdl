@@ -1,0 +1,29 @@
+table Benchmark_Country
+	lineageTag: 2963cd38-d953-4d61-bb21-904709ad84bf
+
+	column entity_key
+		formatString: 0
+		lineageTag: e1855027-75f7-447a-8017-1abb9012e595
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [entity_key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		lineageTag: e241721f-6804-4f96-b009-9395a9928fb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [country]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Benchmark_Country = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS ( FILTER ( dim_country, NOT dim_country[is_aggregate] ),
+				    "entity_key", dim_country[entity_key], "country", dim_country[country] )
+
+	annotation PBI_Id = 760de7d5cb0641c99386159c2e5e8e3f
+

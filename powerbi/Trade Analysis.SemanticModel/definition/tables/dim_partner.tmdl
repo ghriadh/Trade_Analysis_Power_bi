@@ -1,0 +1,57 @@
+table dim_partner
+	lineageTag: 27297459-2425-46da-acfb-9047562110f5
+
+	column partner_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b19b843-2897-4b68-9948-d666f96e898c
+		summarizeBy: none
+		sourceColumn: partner_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner
+		dataType: string
+		lineageTag: 60840a0e-b76f-4f45-aa46-8cf75aa6bf72
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso3
+		dataType: string
+		lineageTag: 7065669a-7004-488e-bb6a-d782578a194d
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: 5cc5c8a4-2dd7-47a3-9b22-f0eea51b53b0
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_aggregate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 302e77b2-f6f8-4357-8c04-6dad1740f871
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_partner = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_partner.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"partner_key", Int64.Type}, {"partner", type text}, {"iso3", type text}, {"entity_type", type text}, {"is_aggregate", type logical}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

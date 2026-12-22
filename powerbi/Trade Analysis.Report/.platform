@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Trade Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a52adc29-2fc6-459d-ba55-d21ad40f5f24"
+  }
+}

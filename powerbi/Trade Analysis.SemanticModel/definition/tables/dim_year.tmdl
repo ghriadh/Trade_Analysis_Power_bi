@@ -1,0 +1,42 @@
+table dim_year
+	lineageTag: 94cf06b6-ca7a-4e3a-91ef-4a8b4e3a6ae5
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: c40fd84e-004e-49f6-aa3c-9cba17a0c3a3
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reporters
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c436627-fd45-4166-85d9-99f1f3f5c975
+		summarizeBy: sum
+		sourceColumn: n_reporters
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_coverage
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a1ef8cc8-1e42-4f1b-9d54-2d1fe2b20900
+		summarizeBy: none
+		sourceColumn: full_coverage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"year", Int64.Type}, {"n_reporters", Int64.Type}, {"full_coverage", type logical}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

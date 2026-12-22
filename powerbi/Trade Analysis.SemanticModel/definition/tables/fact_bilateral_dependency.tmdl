@@ -1,0 +1,115 @@
+table fact_bilateral_dependency
+	lineageTag: 316851a5-f06f-4812-8b5f-cabae371040d
+
+	column entity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b7dbdd8-10bb-40df-a2c6-480ec0e98355
+		summarizeBy: none
+		sourceColumn: entity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c64383ce-12dc-49eb-b522-fb5075e9318b
+		summarizeBy: none
+		sourceColumn: partner_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e8402410-4117-4c7d-b7e4-2f00366acfbd
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependency
+		dataType: double
+		lineageTag: fe813a63-540e-43a2-8fd0-f2261d83ea82
+		summarizeBy: sum
+		sourceColumn: dependency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dependency_reverse
+		dataType: double
+		lineageTag: 271342f6-6335-4b28-aa7c-a05ac68bef2b
+		summarizeBy: sum
+		sourceColumn: dependency_reverse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bdi
+		dataType: double
+		lineageTag: 01480559-43ef-444f-97dc-1d2b24987d98
+		summarizeBy: sum
+		sourceColumn: bdi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bdi_norm
+		dataType: double
+		lineageTag: 2a773ca2-9f35-449d-8341-b216764c99d8
+		summarizeBy: sum
+		sourceColumn: bdi_norm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dep_level
+		dataType: string
+		lineageTag: 83c9858d-8f6e-44a3-8519-428b9ceb8b17
+		summarizeBy: none
+		sourceColumn: dep_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column dep_reverse_level
+		dataType: string
+		lineageTag: 2b08fa6f-96d9-4fbc-b788-98e8beda1ddf
+		summarizeBy: none
+		sourceColumn: dep_reverse_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column bdi_level
+		dataType: string
+		lineageTag: df5e5c5b-198f-4418-8eb3-64c9e99823bb
+		summarizeBy: none
+		sourceColumn: bdi_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_dominant_partner
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2791ef5e-ca5b-4bc8-836c-5d9fb9d3cf67
+		summarizeBy: none
+		sourceColumn: is_dominant_partner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_bilateral_dependency = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_bilateral_dependency.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"entity_key", Int64.Type}, {"partner_key", Int64.Type}, {"year", Int64.Type}, {"dependency", type number}, {"dependency_reverse", type number}, {"bdi", type number}, {"bdi_norm", type number}, {"dep_level", type text}, {"dep_reverse_level", type text}, {"bdi_level", type text}, {"is_dominant_partner", type logical}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

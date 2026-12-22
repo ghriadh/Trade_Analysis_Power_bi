@@ -1,0 +1,90 @@
+table dim_indicator
+	lineageTag: 7a319373-0780-408c-b992-294382f574a9
+
+	column indicator_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 408e97ce-b357-4db5-b428-9043b717e2e4
+		summarizeBy: none
+		sourceColumn: indicator_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_code
+		dataType: string
+		lineageTag: fa144dd4-e849-464f-8a5f-25d639739820
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_name
+		dataType: string
+		lineageTag: e41e661a-93cc-408e-a0ba-d5bce9ba1f72
+		summarizeBy: none
+		sourceColumn: indicator_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_description
+		dataType: string
+		lineageTag: 57ef7651-91fe-467c-8b2b-33f849a26bc2
+		summarizeBy: none
+		sourceColumn: indicator_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_unit
+		dataType: string
+		lineageTag: fc2bd9ad-1217-435c-88e3-565c22f88d9a
+		summarizeBy: none
+		sourceColumn: indicator_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column short_label
+		dataType: string
+		lineageTag: b7ce11c9-ac2b-4195-921b-a60dc08d2d72
+		summarizeBy: none
+		sourceColumn: short_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column flag
+		dataType: string
+		lineageTag: f978c841-4f48-4371-ac55-e5506ef02488
+		summarizeBy: none
+		sourceColumn: flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column direction
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8bfa20-4a8c-4c91-8cdc-0d57f6838acb
+		summarizeBy: sum
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_pillars
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87814028-3f28-42c4-bd95-649f724c0cf9
+		summarizeBy: none
+		sourceColumn: in_pillars
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_indicator = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_indicator.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"indicator_key", Int64.Type}, {"indicator_code", type text}, {"indicator_name", type text}, {"indicator_description", type text}, {"indicator_unit", type text}, {"short_label", type text}, {"flag", type text}, {"direction", Int64.Type}, {"in_pillars", type logical}}, "en-US")
+				in
+				    #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

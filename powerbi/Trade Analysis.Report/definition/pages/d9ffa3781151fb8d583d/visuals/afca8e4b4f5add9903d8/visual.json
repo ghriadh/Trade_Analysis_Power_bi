@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "afca8e4b4f5add9903d8",
+  "position": {
+    "x": 970.40000000000009,
+    "y": 96,
+    "z": 4000,
+    "height": 160,
+    "width": 297,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Coverage Ratio Card",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,31 @@
+table Structural_Dimension
+	lineageTag: 64361ff1-7930-4415-a0f3-7818df271583
+
+	column dimension
+		lineageTag: b27a5f78-3fe4-44cd-9dd7-608332271aaf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [dimension]
+		sortByColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		formatString: 0
+		lineageTag: bbe6b10d-b519-4610-a519-b4c2ee335d61
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Structural_Dimension = calculated
+		mode: import
+		source =
+				
+				DATATABLE ( "dimension", STRING, "order", INTEGER, {
+				    { "Size", 1 }, { "Balance", 2 }, { "Growth", 3 }, { "Stability", 4 },
+				    { "Consistency", 5 }, { "Static quadrant", 6 }, { "Structural score", 7 } } )
+
+	annotation PBI_Id = f64abde91c8d48e9ae555d8c3149e878
+
