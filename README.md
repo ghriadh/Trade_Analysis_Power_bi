@@ -5,7 +5,9 @@ It combines bilateral merchandise trade (UN Comtrade) with 16 macroeconomic indi
 
 The report opens on **France**. Every page follows the slicers: pick another focus country, a benchmark country, a comparison group or a year, and all figures, texts and colours update.
 
-![Synthesis](screenshots/06_synthesis.png)
+![Demo: switching the focus country](screenshots/demo.gif)
+
+*Changing the focus country (Canada → Tunisia → France): every figure, text and colour updates.*
 
 ---
 
@@ -67,6 +69,7 @@ Power BI star schema (13 imported tables + 8 DAX tables) → 223 DAX measures �
   2. otherwise, the nearest countries by combined score in the same World Bank region;
   3. then the same income group;
   4. then global rank neighbours.
+- **Two quadrants.** The Quadrant card is the position on the page 1 scatter (structural score × bilateral score, threshold 0.5). The static quadrant is the Trade notebook's classification of the static trade structure only. A country can sit in different quadrants on the two views (France: Strong & Resilient vs Vulnerable).
 
 ## DAX techniques used
 
@@ -103,15 +106,16 @@ python scripts/powerbi_export.py \
 ├── powerbi/                    Power BI project (PBIP: report + TMDL semantic model)
 ├── scripts/powerbi_export.py   Builds the 13 CSV tables from the gold layer and notebook outputs
 ├── data/powerbi_csv.zip        The 13 CSV tables used by the report
-├── docs/                       Data-model and DAX documentation (in French)
-└── screenshots/                The 6 report pages (focus: France, 2024)
+└── screenshots/                The 6 report pages (focus: France, 2024) and a short demo GIF
 ```
 
 ## Limitations
 
 - **Current USD.** Growth rates include inflation and exchange-rate effects; real GDP growth is not included yet.
+- **Two country universes.** Trade data covers 183 reporting countries; macro indicators cover 209 economies (World Bank). Trade ranks are out of 183, macro pillar ranks out of 209.
 - **Partial 2024 coverage.** 136 reporting countries vs 163 in 2023, so world shares and ranks for 2024 are slightly overstated.
-- **Missing macro indicators.** Some are missing for some countries; they are replaced by the world median before the pillar scores are computed..
+- **Missing macro indicators.** Some are missing for some countries; they are replaced by the world median before the pillar scores are computed.
+- **Threshold effects.** Bilateral profiles and risk scores use fixed thresholds (a partner is critical at ≥ 15% of total trade). A small change around a threshold can switch the profile: France's bilateral risk drops sharply in 2019 (Concentrated → Robust) because Germany's share fell below 15% (15.1% → 14.4%), not because its dependency collapsed that year.
 - **Fixed weights.** The combined score uses fixed weights (0.7 × structural + 0.3 × bilateral), taken from the Trade notebook.
 - **Imported scores.** Scores, profiles and quadrants come from the Python notebooks; they are not recalculated in Power BI.
 
