@@ -111,7 +111,7 @@ python scripts/powerbi_export.py \
 
 - **Current USD.** Growth rates include inflation and exchange-rate effects; real GDP growth is not included yet.
 - **Partial 2024 coverage.** 136 reporting countries vs 163 in 2023, so world shares and ranks for 2024 are slightly overstated.
-- **Missing macro indicators.** Some are missing for some countries; pillar scores are not re-normalised when that happens.
+- **Missing macro indicators.** Some are missing for some countries; they are replaced by the world median before the pillar scores are computed..
 - **Fixed weights.** The combined score uses fixed weights (0.7 × structural + 0.3 × bilateral), taken from the Trade notebook.
 - **Imported scores.** Scores, profiles and quadrants come from the Python notebooks; they are not recalculated in Power BI.
 
